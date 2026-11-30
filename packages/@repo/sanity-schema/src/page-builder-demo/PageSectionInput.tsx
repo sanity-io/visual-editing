@@ -6,9 +6,6 @@ import {startTransition, useCallback, useEffect, useMemo, useRef, useState} from
 import {EMPTY, switchMap} from 'rxjs'
 import {
   defineDocumentFieldAction,
-  FormFieldSet,
-  getPublishedId,
-  ObjectInputMember,
   set,
   unset,
   useDocumentPreviewStore,
@@ -21,6 +18,11 @@ import {
   type ObjectInputProps,
   type ObjectMember,
 } from 'sanity'
+import {getPublishedId} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
+  FormFieldSet,
+  ObjectInputMember,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 
 function useReferenceEditState(documentId?: string): EditStateFor | undefined {
   const documentStore = useDocumentStore()
