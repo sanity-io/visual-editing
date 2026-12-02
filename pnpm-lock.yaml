@@ -175,8 +175,8 @@ snapshots:
 		"catalogs": {
 			"default": {
 				"@sanity/assist": {
-					"specifier": "^6.3.1",
-					"version": "6.3.1",
+					"specifier": "^6.3.2",
+					"version": "6.3.2",
 				},
 				"@sanity/cli": {
 					"specifier": "^8.37.0",
@@ -7887,8 +7887,8 @@ snapshots:
 			"engines": {"node": ">=18"},
 		},
 
-		"@sanity/assist@6.3.1": {
-			"integrity": "sha512-oYHR+eDyJjjydxPuD3xgGHZMVuuxL3MZZGBWZ3Mr9BeiyeeF+A8Dz2vuOyh+Xf/w7/btzPz851Sj4YRB/b0eOw==",
+		"@sanity/assist@6.3.2": {
+			"integrity": "sha512-+Ple3fZglu7ZIAdCDMCDyqcqG1bbKPjmgaOl6DjulRiHkj4ai4UDl81jU4XJ0FuctDGOju/2/Md7VG+aAkOjUw==",
 			"engines": {"node": ">=20.19 <22 || >=22.12"},
 			"peerDependencies": {
 				"@types/react": {
@@ -7921,7 +7921,8 @@ snapshots:
 				"@sanity/client": "8.17.0",
 				"@sanity/color": "3.0.9",
 				"@sanity/icons": "5.4.0",
-				"@sanity/mutator": "6.24.0",
+				"@sanity/mutator": "6.25.0",
+				"@sanity/types": "6.25.0",
 				"@sanity/ui": "4.4.14",
 				"date-fns": "4.4.0",
 				"dequal": "2.0.3",
@@ -8713,28 +8714,6 @@ snapshots:
 				"mendoza": "6.0.0",
 				"nanoid": "6.0.2",
 				"rxjs": "7.8.2",
-			},
-		},
-
-		"@sanity/mutator@6.24.0": {
-			"integrity": "sha512-qC5LwhkQcTI25fZjDOlS0nQZbGfCSY+fbewp+TOawz0hfmIzSUWPc9B2/wN9nDrlcCSth6WOYBA1RDbpBi4USQ==",
-			"engines": {"node": ">=22.12"},
-			"peerDependencies": {
-				"@types/react": {
-					"version": "19.3.3",
-					"below": true,
-				},
-				"vitest": {
-					"version": "4.1.12",
-					"below": true,
-				},
-			},
-			"dependencies": {
-				"@sanity/diff-match-patch": "3.2.1",
-				"@sanity/types": "6.25.0",
-				"@sanity/uuid": "3.0.3",
-				"dequal": "2.0.3",
-				"obug": "3.0.0",
 			},
 		},
 
