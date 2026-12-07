@@ -39,6 +39,8 @@
   },
   "dependencies": {
     "@repo/env": "workspace:*",
+    "@sanity/icons": "catalog:",
+    "@sanity/ui": "catalog:",
     "date-fns": "^4.4.0",
     "react": "catalog:"
   },
@@ -46,10 +48,8 @@
     "@repo/package.config": "workspace:*",
     "@sanity/assist": "catalog:",
     "@sanity/color-input": "catalog:",
-    "@sanity/icons": "catalog:",
     "@sanity/pkg-utils": "catalog:",
     "@sanity/tsconfig": "catalog:",
-    "@sanity/ui": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "rxjs": "catalog:",
@@ -61,8 +61,6 @@
   "peerDependencies": {
     "@sanity/assist": "catalog:",
     "@sanity/color-input": "catalog:",
-    "@sanity/icons": "catalog:",
-    "@sanity/ui": "catalog:",
     "rxjs": "catalog:",
     "sanity": "catalog:",
     "sanity-plugin-asset-source-unsplash": "catalog:"

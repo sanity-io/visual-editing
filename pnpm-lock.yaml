@@ -678,6 +678,8 @@ snapshots:
 			"name": "@repo/sanity-schema",
 			"dependencies": {
 				"@repo/env": "workspace:*",
+				"@sanity/icons": "catalog:",
+				"@sanity/ui": "catalog:",
 				"date-fns": {
 					"specifier": "^4.4.0",
 					"version": "4.4.0",
@@ -688,10 +690,8 @@ snapshots:
 				"@repo/package.config": "workspace:*",
 				"@sanity/assist": "catalog:",
 				"@sanity/color-input": "catalog:",
-				"@sanity/icons": "catalog:",
 				"@sanity/pkg-utils": "catalog:",
 				"@sanity/tsconfig": "catalog:",
-				"@sanity/ui": "catalog:",
 				"@types/react": {
 					"specifier": "^19.3.3",
 					"version": "19.3.3",
