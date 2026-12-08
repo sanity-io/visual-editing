@@ -610,8 +610,8 @@ snapshots:
 					"version": "8.17.0",
 				},
 				"@sanity/debug-preview-url-secret-plugin": {
-					"specifier": "^2.0.24",
-					"version": "2.0.24",
+					"specifier": "^3.0.1",
+					"version": "3.0.1",
 				},
 				"@sanity/icons": "catalog:",
 				"@sanity/preview-url-secret": "workspace:*",
@@ -8433,12 +8433,12 @@ snapshots:
 			},
 		},
 
-		"@sanity/debug-preview-url-secret-plugin@2.0.24": {
-			"integrity": "sha512-DsEIaI+bq/t7l/Tgo6NRU6krpQtRb89sWllymXrnQPcj3rJy64tBFzGSQbaOcKXJ4j6BR6+tnW5F7Iz0r1H9jg==",
-			"engines": {"node": ">=20.19 <22 || >=22.12"},
+		"@sanity/debug-preview-url-secret-plugin@3.0.1": {
+			"integrity": "sha512-8RO684nn4Rzqxrk+PIIYefyFlb3bqRnI/19rRXHlz4FUI9jbRsnQuE24KyfkuA2zdplx5ts6hjqjxySDnTedyw==",
+			"engines": {"node": ">=22.12"},
 			"peerDependencies": {
 				"react": {
-					"specifier": "^19.2",
+					"specifier": "^19.2.2",
 					"version": "19.3.1",
 				},
 				"sanity": {
@@ -8447,7 +8447,7 @@ snapshots:
 				},
 			},
 			"dependencies": {
-				"@sanity/icons": "5.4.0",
+				"@sanity/icons": "5.4.1",
 				"@sanity/preview-url-secret": "link:packages/preview-url-secret",
 			},
 		},
@@ -8529,6 +8529,17 @@ snapshots:
 
 		"@sanity/icons@5.4.0": {
 			"integrity": "sha512-yoLkmg+VT3ZLByf2mMYo8itpSKvmlGyBbViaXKa1HtrA2ebFHJkAKur1I16TYm5mY0glya0BxI+Ndc+gEjYtvg==",
+			"engines": {"node": ">=20.19 <22 || >=22.12"},
+			"peerDependencies": {
+				"react": {
+					"specifier": "^18 || ^19",
+					"version": "19.3.1",
+				},
+			},
+		},
+
+		"@sanity/icons@5.4.1": {
+			"integrity": "sha512-vgqnyq3S/wdpleoNdpnkV5gEaEUSEaHRLpNn5NUrgsVdasSW1MJ+P7TsezQtjpJcJGAG2+4PEvb1kMPbTt/PbA==",
 			"engines": {"node": ">=20.19 <22 || >=22.12"},
 			"peerDependencies": {
 				"react": {
