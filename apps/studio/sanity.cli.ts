@@ -3,7 +3,7 @@ import {defineCliConfig} from '@sanity/cli'
 export default defineCliConfig({
   api: {projectId: 'hiomol4a', dataset: 'development'},
   reactStrictMode: true,
-  reactCompiler: {target: '19'},
+  reactCompiler: {transform: 'oxc', target: '19'},
   deployment: {appId: 'kp75luobnkn8sgzxcjran97e', autoUpdates: true},
   vite: (config) => {
     return {

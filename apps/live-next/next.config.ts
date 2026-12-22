@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   },
 
   reactCompiler: true,
+  experimental: {turbopackRustReactCompiler: true},
 } satisfies NextConfig
 
 export default nextConfig
