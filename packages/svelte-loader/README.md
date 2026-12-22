@@ -201,8 +201,9 @@ Next, create the page component. We use `useQuery` on the client, passing the in
 ```svelte
 <!-- src/routes/[slug]/+page.svelte -->
 <script lang="ts">
-  import {useQuery} from '@sanity/svelte-loader'
   import {pageQuery, type PageResult} from '$lib/queries'
+  import {useQuery} from '@sanity/svelte-loader'
+
   import type {PageData} from './$types'
 
   export let data: PageData
@@ -231,10 +232,10 @@ Finally, we enable both live mode and overlays in the root layout component.
 ```svelte
 <!-- src/routes/+layout.svelte -->
 <script lang="ts">
-  import {useLiveMode} from '@sanity/svelte-loader'
-  import {enableVisualEditing} from '@sanity/visual-editing'
   import {PUBLIC_SANITY_STUDIO_URL} from '$env/static/public'
   import {client} from '$lib/sanity'
+  import {useLiveMode} from '@sanity/svelte-loader'
+  import {enableVisualEditing} from '@sanity/visual-editing'
   import {onMount} from 'svelte'
 
   onMount(() => enableVisualEditing())
