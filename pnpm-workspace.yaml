@@ -51,7 +51,7 @@ catalog:
   turbo: ^2.11.17
   typescript: 6.0.3
   vite: ^8.4.5
-  vitest: ^4.1.12
+  vitest: ^5.1.2
   xstate: ^5.33.5
   pnpm: 12.30.1
 
@@ -94,6 +94,11 @@ minimumReleaseAgeExclude:
   - '@rolldown/binding-win32-x64-msvc@1.3.3'
   - '@sanity/*'
   - '@sanity/tsdown-config'
+  - '@storybook/addon-links@11.1.0'
+  - '@storybook/addon-themes@11.1.0'
+  - '@storybook/builder-vite@11.1.0'
+  - '@storybook/react@11.1.0'
+  - '@storybook/react-vite@11.1.0'
   - '@sveltejs/vite-plugin-svelte@7.4.0'
   - '@tanstack/react-virtual'
   - '@tanstack/virtual-core'
@@ -105,6 +110,7 @@ minimumReleaseAgeExclude:
   - '@yuku-codegen/*'
   - '@yuku-parser/*'
   - '@yuku-toolchain/*'
+  - eslint-plugin-storybook@11.1.0
   - framer-motion
   - get-it
   - groq
@@ -119,6 +125,7 @@ minimumReleaseAgeExclude:
   - react
   - react-dom
   - react-is
+  - storybook@11.1.0
   - styled-components
   - rolldown
   - rolldown-plugin-dts
