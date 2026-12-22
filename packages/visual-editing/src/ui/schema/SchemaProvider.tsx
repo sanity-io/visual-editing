@@ -24,6 +24,7 @@ import type {
   OverlayElementParent,
   VisualEditingNode,
 } from '../../types'
+import {getResolvedTypeKey} from '../../util/resolvedTypeKey'
 import {SchemaContext, type SchemaContextValue} from './SchemaContext'
 
 function isSanityNode(node: SanityNode | SanityStegaNode): node is SanityNode {
@@ -227,7 +228,7 @@ export const SchemaProvider: FunctionComponent<
           const name = next.startsWith('[_key==')
             ? resolvedTypes
                 ?.get((node as SanityNode).id)
-                ?.get([prevPath.join('.'), next].filter(Boolean).join(''))
+                ?.get(getResolvedTypeKey([...prevPath, next]))
             : next
           return fieldFromPath(
             schemaType.of.find((item) => (item.type === 'unionOption' ? item.name === name : item)),
