@@ -195,8 +195,8 @@ snapshots:
 					"version": "0.18.4",
 				},
 				"@sanity/pkg-utils": {
-					"specifier": "^14.3.6",
-					"version": "14.3.6",
+					"specifier": "^14.3.7",
+					"version": "14.3.7",
 				},
 				"@sanity/telemetry": {
 					"specifier": "^1.1.0",
@@ -1560,7 +1560,7 @@ snapshots:
 			"dependencies": {
 				"@babel/compat-data": "7.29.17",
 				"@babel/helper-validator-option": "7.29.17",
-				"browserslist": "4.29.6",
+				"browserslist": "4.30.0",
 				"lru-cache": "5.1.1",
 				"semver": "6.3.2",
 			},
@@ -8550,7 +8550,7 @@ snapshots:
 					"optional": true,
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"typescript": {
@@ -8629,7 +8629,7 @@ snapshots:
 					"optional": true,
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"vitest": {
@@ -8757,7 +8757,7 @@ snapshots:
 					"below": true,
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"typescript": {
@@ -9317,8 +9317,8 @@ snapshots:
 			},
 		},
 
-		"@sanity/pkg-utils@14.3.6": {
-			"integrity": "sha512-fKYlA6vREloklzfpKCqKuB5GIdAFA39siH63IEZZ0NGRZOJLkl5S6xFqzVc7Z1SOwhc6FxPvlfrxeigTks3vEg==",
+		"@sanity/pkg-utils@14.3.7": {
+			"integrity": "sha512-GzZbwEBLA4zQ/xzGwvLwdAjJAxtWnXaR2ttUQALElf0QNg6ZvOeQ5OIm/mam7/SqhaW6PiUpP2fv/jTEbUYbRg==",
 			"engines": {"node": "^22.18.0 || ^24.11.0 || >=26.0.0"},
 			"hasBin": true,
 			"peerDependencies": {
@@ -9370,17 +9370,17 @@ snapshots:
 				"@rolldown/plugin-babel": "0.3.2",
 				"@sanity/browserslist-config": "1.0.5",
 				"@sanity/parse-package-json": "2.3.8",
-				"@sanity/tsdown-config": "0.35.6",
+				"@sanity/tsdown-config": "0.36.0",
 				"@typescript/typescript6": "6.0.2",
-				"browserslist": "4.29.6",
+				"browserslist": "4.30.0",
 				"browserslist-to-esbuild": "2.1.1",
 				"cac": "7.1.1",
 				"chalk": "6.0.1",
-				"chokidar": "5.0.0",
+				"chokidar": "6.0.1",
 				"empathic": "2.1.0",
 				"find-config": "1.0.0",
 				"get-latest-version": "6.0.1",
-				"globby": "16.2.4",
+				"globby": "17.0.0",
 				"mkdirp": "3.0.1",
 				"outdent": "0.8.0",
 				"prettier": "3.10.3",
@@ -9390,9 +9390,9 @@ snapshots:
 				"rxjs": "7.8.2",
 				"treeify": "1.1.0",
 				"tsdown": "0.23.11",
-				"tsx": "4.23.15",
+				"tsx": "4.23.16",
 				"zod": "4.6.7",
-				"zod-validation-error": "5.0.0",
+				"zod-validation-error": "5.0.1",
 			},
 		},
 
@@ -9469,7 +9469,7 @@ snapshots:
 					"below": true,
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"typescript": {
@@ -10212,7 +10212,7 @@ snapshots:
 					"below": true,
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"typescript": {
@@ -11300,7 +11300,7 @@ snapshots:
 					"version": "0.23.11",
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"yaml": {
@@ -12679,7 +12679,7 @@ snapshots:
 			"peerDependencies": {
 				"browserslist": {
 					"specifier": "*",
-					"version": "4.29.6",
+					"version": "4.30.0",
 				},
 			},
 			"dependencies": {
@@ -12914,14 +12914,6 @@ snapshots:
 			},
 			"optionalDependencies": {
 				"fsevents": "2.3.3",
-			},
-		},
-
-		"chokidar@5.0.0": {
-			"integrity": "sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==",
-			"engines": {"node": ">= 20.19.0"},
-			"dependencies": {
-				"readdirp": "5.1.1",
 			},
 		},
 
@@ -14294,16 +14286,15 @@ snapshots:
 			},
 		},
 
-		"globby@16.2.4": {
-			"integrity": "sha512-c8B/VNLmxRcmqqenRA9t+9IyOjf9+V6lTxPaUJLqOCONdQkWZ0ETYgX0qbtJqPsgCNusT9MZ5Jeidw8Eb9tn2g==",
-			"engines": {"node": ">=20"},
+		"globby@17.0.0": {
+			"integrity": "sha512-g9tl6XCKBsYsGAuKvg8BismI/a8cx+hG0vnrLnX6yHv8AiHRJG6RguvnpMTY3H/JW1ahfBy7v++GvnoDIZKI/w==",
+			"engines": {"node": ">=22"},
 			"dependencies": {
 				"@sindresorhus/merge-streams": "4.0.0",
 				"fast-glob": "3.3.3",
-				"ignore": "7.0.16",
+				"ignore": "7.0.17",
 				"is-path-inside": "4.0.0",
 				"micromatch": "4.0.8",
-				"slash": "5.1.0",
 				"unicorn-magic": "0.4.1",
 			},
 		},
@@ -14614,8 +14605,8 @@ snapshots:
 			"engines": {"node": ">= 4"},
 		},
 
-		"ignore@7.0.16": {
-			"integrity": "sha512-52N+Y4HRMOJmbLmr+DqO4iSRyyB7N52gm7PWCT6h0p978+oKbqHCB7gIJIwZvBUsjlSdWbrBFqUSmIFNZMpn0A==",
+		"ignore@7.0.17": {
+			"integrity": "sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==",
 			"engines": {"node": ">= 4"},
 		},
 
@@ -16536,7 +16527,7 @@ snapshots:
 				},
 				"tsx": {
 					"specifier": "^4.8.1",
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"optional": true,
 				},
 				"yaml": {
@@ -17499,7 +17490,7 @@ snapshots:
 					"below": true,
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"typescript": {
@@ -17834,11 +17825,6 @@ snapshots:
 		"slash@3.0.0": {
 			"integrity": "sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q==",
 			"engines": {"node": ">=8"},
-		},
-
-		"slash@5.1.0": {
-			"integrity": "sha512-ZA6oR3T/pEyuqwMgAKT0/hAv8oAXckzbkmR0UkUosQ+Mc4RxGoJkRmwHgHufaenlyAgE1Mxgpdcrf75y6XcnDg==",
-			"engines": {"node": ">=14.16"},
 		},
 
 		"smol-toml@1.5.2": {
@@ -18583,7 +18569,7 @@ snapshots:
 				},
 				"tsx": {
 					"specifier": "*",
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"optional": true,
 				},
 				"typescript": {
@@ -18623,8 +18609,8 @@ snapshots:
 			"integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
 		},
 
-		"tsx@4.23.15": {
-			"integrity": "sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==",
+		"tsx@4.23.16": {
+			"integrity": "sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==",
 			"engines": {"node": ">=18.0.0"},
 			"hasBin": true,
 			"dependencies": {
@@ -19096,7 +19082,7 @@ snapshots:
 				},
 				"tsx": {
 					"specifier": "^4.8.1",
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"optional": true,
 				},
 				"yaml": {
@@ -19522,8 +19508,8 @@ snapshots:
 			"integrity": "sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==",
 		},
 
-		"zod-validation-error@5.0.0": {
-			"integrity": "sha512-hmk+pkyKq7Q71PiWVSDUc3VfpzpvcRHZ3QPw9yEMVvmtCekaMeOHnbr3WbxfrgEnQTv6haGP4cmv0Ojmihzsxw==",
+		"zod-validation-error@5.0.1": {
+			"integrity": "sha512-pYifbZ8p4ef3L7RR+oNNfSkw3kKk3PWu1rF58/VgB/X7Z1ZWXJB8oTKX87658tVZcJeO2NmS9YIWHVM4CPDa9w==",
 			"engines": {"node": ">=18.0.0"},
 			"peerDependencies": {
 				"zod": {
