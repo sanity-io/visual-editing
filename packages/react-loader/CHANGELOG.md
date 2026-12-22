@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.2
+
+### Patch Changes
+
+- [#3914](https://github.com/sanity-io/visual-editing/pull/3914) [`63ca036`](https://github.com/sanity-io/visual-editing/commit/63ca036268c00fd890c954edb74d16f984abcdeb) Thanks [@stipsan](https://github.com/stipsan)! - Update `@sanity/client` to `^8.18.0`.
+
+- [#3914](https://github.com/sanity-io/visual-editing/pull/3914) [`63ca036`](https://github.com/sanity-io/visual-editing/commit/63ca036268c00fd890c954edb74d16f984abcdeb) Thanks [@stipsan](https://github.com/stipsan)! - Declare `@sanity/visual-editing-types` as a dependency. The published type declarations import from it, so strict package managers couldn't resolve the client type accepted by `setServerClient`.
+- Updated dependencies [[`63ca036`](https://github.com/sanity-io/visual-editing/commit/63ca036268c00fd890c954edb74d16f984abcdeb), [`73eb532`](https://github.com/sanity-io/visual-editing/commit/73eb5323aa4c8c69d1387032407b1ee7a0b662e0)]:
+  - @sanity/core-loader@2.3.2
+
 ## 2.3.1
 
 ### Patch Changes

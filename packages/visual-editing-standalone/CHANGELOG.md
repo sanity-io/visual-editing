@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.7
+
+### Patch Changes
+
+- [#3914](https://github.com/sanity-io/visual-editing/pull/3914) [`63ca036`](https://github.com/sanity-io/visual-editing/commit/63ca036268c00fd890c954edb74d16f984abcdeb) Thanks [@stipsan](https://github.com/stipsan)! - Update the bundled dependencies. The bundle now includes `motion` 15.0.3, `@sanity/types` 7.1.0 and `xstate` 5.33.5.
+
 ## 2.0.6
 
 ### Patch Changes
