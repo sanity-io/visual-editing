@@ -19,9 +19,5 @@ const config: StorybookConfig = {
     name: getAbsolutePath('@storybook/react-vite'),
     options: {},
   },
-  typescript: {
-    // Not needed for this package, as we don't export internal components
-    reactDocgen: false,
-  },
 }
 export default config

@@ -60,7 +60,7 @@ function ArticlePreview(props: {mainImage: string; id: string}) {
 
   return (
     <div>
-      <Link className="md:flex" kind="Overlays" name="Media Article Page">
+      <Link className="md:flex" title="Overlays" name="Media Article Page">
         <div className="flex-1 p-2 md:w-1/2">
           <img
             className="aspect-[4/2] md:aspect-[3/2]"

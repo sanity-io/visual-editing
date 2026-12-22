@@ -1,7 +1,8 @@
 <script lang="ts">
-  import {enableVisualEditing, type HistoryAdapterNavigate} from '@sanity/visual-editing'
   import {afterNavigate, goto, invalidateAll} from '$app/navigation'
+  import {enableVisualEditing, type HistoryAdapterNavigate} from '@sanity/visual-editing'
   import {onMount} from 'svelte'
+
   import type {VisualEditingProps} from './types'
 
   export let zIndex: VisualEditingProps['zIndex'] = undefined
@@ -31,9 +32,7 @@
     enableVisualEditing({
       zIndex,
       keepStegaOnCopy,
-      onSuspiciousStega: onSuspiciousStega
-        ? (reports) => onSuspiciousStega?.(reports)
-        : undefined,
+      onSuspiciousStega: onSuspiciousStega ? (reports) => onSuspiciousStega?.(reports) : undefined,
       refresh: (payload) => {
         function refreshDefault() {
           if (payload.source === 'mutation' && payload.livePreviewEnabled) {
