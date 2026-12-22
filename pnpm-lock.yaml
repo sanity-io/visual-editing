@@ -195,8 +195,8 @@ snapshots:
 					"version": "0.18.4",
 				},
 				"@sanity/pkg-utils": {
-					"specifier": "^14.3.6",
-					"version": "14.3.6",
+					"specifier": "^14.3.7",
+					"version": "14.3.7",
 				},
 				"@sanity/telemetry": {
 					"specifier": "^1.1.0",
@@ -1560,7 +1560,7 @@ snapshots:
 			"dependencies": {
 				"@babel/compat-data": "7.29.17",
 				"@babel/helper-validator-option": "7.29.17",
-				"browserslist": "4.29.6",
+				"browserslist": "4.30.0",
 				"lru-cache": "5.1.1",
 				"semver": "6.3.2",
 			},
@@ -5169,6 +5169,22 @@ snapshots:
 			},
 		},
 
+		"@microsoft/api-extractor-model@7.33.20": {
+			"integrity": "sha512-k/CnNdG8gsooynbB8tPP6RJDYGbToOhu0ba4r13BzVMggQTzqTKA+wjDqum4DAq6Gtho2SdIev5469twpwJaqw==",
+			"engines": {"node": ">=20.9.0"},
+			"peerDependencies": {
+				"@types/node": {
+					"version": "26.6.11",
+					"below": true,
+				},
+			},
+			"dependencies": {
+				"@microsoft/tsdoc": "0.17.1",
+				"@microsoft/tsdoc-config": "0.18.3",
+				"@rushstack/node-core-library": "5.26.0",
+			},
+		},
+
 		"@microsoft/api-extractor@7.60.2": {
 			"integrity": "sha512-owna1VUKWRkaLOuc31tI5f0/KGIGUCRT4Rm1ajboKwDTutyFS+mrl/TCeeQpp6rvw/5gXJBQDHg1Nk5ldC4jsw==",
 			"engines": {"node": ">=20.9.0"},
@@ -5189,6 +5205,33 @@ snapshots:
 				"@rushstack/ts-command-line": "5.3.19",
 				"diff": "8.0.4",
 				"minimatch": "10.2.3",
+				"resolve": "1.22.14",
+				"semver": "7.7.4",
+				"source-map": "0.6.1",
+				"typescript": "6.0.3",
+			},
+		},
+
+		"@microsoft/api-extractor@7.61.2": {
+			"integrity": "sha512-NCztsAge0ozhaXso3IdO4pl7Upqq7oLpXHOzzGzg9khpPR8gImd3LkL3uYFX2gr9csWy6bHKx9GQuBRHBFxwEA==",
+			"engines": {"node": ">=20.9.0"},
+			"hasBin": true,
+			"peerDependencies": {
+				"@types/node": {
+					"version": "26.6.11",
+					"below": true,
+				},
+			},
+			"dependencies": {
+				"@microsoft/api-extractor-model": "7.33.20",
+				"@microsoft/tsdoc": "0.17.1",
+				"@microsoft/tsdoc-config": "0.18.3",
+				"@rushstack/node-core-library": "5.26.0",
+				"@rushstack/rig-package": "0.7.4",
+				"@rushstack/terminal": "0.24.12",
+				"@rushstack/ts-command-line": "5.3.22",
+				"diff": "8.0.4",
+				"minimatch": "11.0.9",
 				"resolve": "1.22.14",
 				"semver": "7.7.4",
 				"source-map": "0.6.1",
@@ -8073,6 +8116,10 @@ snapshots:
 			"integrity": "sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==",
 		},
 
+		"@rolldown/pluginutils@1.1.2": {
+			"integrity": "sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==",
+		},
+
 		"@rollup/pluginutils@5.5.1": {
 			"integrity": "sha512-P9ZvnfouRu4MSC+ilERaw6FmZs8zqKhpHxEs4aGDGWQAMzQGXnhvCSvoNwokfNvdt7t3Y5Y4p6gStQgezeIqug==",
 			"engines": {"node": ">=14.0.0"},
@@ -8111,6 +8158,27 @@ snapshots:
 			},
 		},
 
+		"@rushstack/node-core-library@5.26.0": {
+			"integrity": "sha512-KL1zvkCp9bc6OwkCZztuE0OurjRQAO/FUNHOCXsLSwVhJb5FrdDy1EV8iyGy9COexUJapwWP3hZbEPrKodSXQA==",
+			"engines": {"node": ">=20.9.0"},
+			"peerDependencies": {
+				"@types/node": {
+					"specifier": "*",
+					"version": "26.6.11",
+					"optional": true,
+				},
+			},
+			"dependencies": {
+				"ajv": "8.20.0",
+				"ajv-draft-04": "1.0.0",
+				"ajv-formats": "3.0.1",
+				"import-lazy": "4.0.0",
+				"jju": "1.4.0",
+				"resolve": "1.22.14",
+				"semver": "7.7.4",
+			},
+		},
+
 		"@rushstack/problem-matcher@0.2.1": {
 			"integrity": "sha512-gulfhBs6n+I5b7DvjKRfhMGyUejtSgOHTclF/eONr8hcgF1APEDjhxIsfdUYYMzC3rvLwGluqLjbwCFZ8nxrog==",
 			"peerDependencies": {
@@ -8128,6 +8196,23 @@ snapshots:
 			"dependencies": {
 				"jju": "1.4.0",
 				"resolve": "1.22.14",
+			},
+		},
+
+		"@rushstack/terminal@0.24.12": {
+			"integrity": "sha512-BKHyJTbirdORR0em66DP5Ru6DHp7l+n4o7q4D06mWzowhzV5607ClsQCWNN0ZsTfPSf2dwNggd19Qzw+1EXmVQ==",
+			"engines": {"node": ">=20.9.0"},
+			"peerDependencies": {
+				"@types/node": {
+					"specifier": "*",
+					"version": "26.6.11",
+					"optional": true,
+				},
+			},
+			"dependencies": {
+				"@rushstack/node-core-library": "5.26.0",
+				"@rushstack/problem-matcher": "0.2.1",
+				"supports-color": "8.1.1",
 			},
 		},
 
@@ -8159,6 +8244,23 @@ snapshots:
 			},
 			"dependencies": {
 				"@rushstack/terminal": "0.24.9",
+				"@types/argparse": "1.0.38",
+				"argparse": "1.0.10",
+				"string-argv": "0.3.2",
+			},
+		},
+
+		"@rushstack/ts-command-line@5.3.22": {
+			"integrity": "sha512-oP7XtwejDEtHHFdKR9mc9mKMAaOHXNupsRgEtXnxnZ34b7jbeT45dT+b0sVCS3p93paCoCXWQvXsv14tVLJflg==",
+			"engines": {"node": ">=20.9.0"},
+			"peerDependencies": {
+				"@types/node": {
+					"version": "26.6.11",
+					"below": true,
+				},
+			},
+			"dependencies": {
+				"@rushstack/terminal": "0.24.12",
 				"@types/argparse": "1.0.38",
 				"argparse": "1.0.10",
 				"string-argv": "0.3.2",
@@ -8448,7 +8550,7 @@ snapshots:
 					"optional": true,
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"typescript": {
@@ -8527,7 +8629,7 @@ snapshots:
 					"optional": true,
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"vitest": {
@@ -8655,7 +8757,7 @@ snapshots:
 					"below": true,
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"typescript": {
@@ -9215,8 +9317,8 @@ snapshots:
 			},
 		},
 
-		"@sanity/pkg-utils@14.3.6": {
-			"integrity": "sha512-fKYlA6vREloklzfpKCqKuB5GIdAFA39siH63IEZZ0NGRZOJLkl5S6xFqzVc7Z1SOwhc6FxPvlfrxeigTks3vEg==",
+		"@sanity/pkg-utils@14.3.7": {
+			"integrity": "sha512-GzZbwEBLA4zQ/xzGwvLwdAjJAxtWnXaR2ttUQALElf0QNg6ZvOeQ5OIm/mam7/SqhaW6PiUpP2fv/jTEbUYbRg==",
 			"engines": {"node": "^22.18.0 || ^24.11.0 || >=26.0.0"},
 			"hasBin": true,
 			"peerDependencies": {
@@ -9268,17 +9370,17 @@ snapshots:
 				"@rolldown/plugin-babel": "0.3.2",
 				"@sanity/browserslist-config": "1.0.5",
 				"@sanity/parse-package-json": "2.3.8",
-				"@sanity/tsdown-config": "0.35.6",
+				"@sanity/tsdown-config": "0.36.0",
 				"@typescript/typescript6": "6.0.2",
-				"browserslist": "4.29.6",
+				"browserslist": "4.30.0",
 				"browserslist-to-esbuild": "2.1.1",
 				"cac": "7.1.1",
 				"chalk": "6.0.1",
-				"chokidar": "5.0.0",
+				"chokidar": "6.0.1",
 				"empathic": "2.1.0",
 				"find-config": "1.0.0",
 				"get-latest-version": "6.0.1",
-				"globby": "16.2.4",
+				"globby": "17.0.0",
 				"mkdirp": "3.0.1",
 				"outdent": "0.8.0",
 				"prettier": "3.10.3",
@@ -9288,9 +9390,9 @@ snapshots:
 				"rxjs": "7.8.2",
 				"treeify": "1.1.0",
 				"tsdown": "0.23.11",
-				"tsx": "4.23.15",
+				"tsx": "4.23.16",
 				"zod": "4.6.7",
-				"zod-validation-error": "5.0.0",
+				"zod-validation-error": "5.0.1",
 			},
 		},
 
@@ -9367,7 +9469,7 @@ snapshots:
 					"below": true,
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"typescript": {
@@ -9723,6 +9825,71 @@ snapshots:
 			},
 		},
 
+		"@sanity/tsdown-config@0.36.0": {
+			"integrity": "sha512-oDbGciTbdcb96D6pTZGmLEAF7tkJvmlxCU2DmgD30ykQagh7gUwbHwuXIaoq5atvYCQuugUNvisermeAqzA6Ng==",
+			"engines": {"node": "^22.18.0 || ^24.11.0 || >=26.0.0"},
+			"peerDependencies": {
+				"@babel/core": {
+					"specifier": "*",
+					"version": "7.29.21",
+					"optional": true,
+				},
+				"@rolldown/plugin-babel": {
+					"specifier": "*",
+					"version": "0.3.2",
+					"optional": true,
+				},
+				"@sanity/pandacss-tsdown-plugin": {
+					"specifier": "*",
+					"optional": true,
+				},
+				"@tsdown/css": {
+					"specifier": "*",
+					"version": "0.23.11",
+					"optional": true,
+				},
+				"@types/node": {
+					"version": "26.6.11",
+					"below": true,
+				},
+				"babel-plugin-react-compiler": {
+					"specifier": "*",
+					"version": "1.0.0",
+					"optional": true,
+				},
+				"oxc-transform-react": {
+					"specifier": "*",
+					"optional": true,
+				},
+				"tsdown": {
+					"specifier": "^0.23.0",
+					"version": "0.23.11",
+				},
+				"typescript": {
+					"specifier": "6.x || 7.x",
+					"version": "6.0.3",
+				},
+				"vite": {
+					"version": "8.4.1",
+					"below": true,
+				},
+			},
+			"dependencies": {
+				"@microsoft/api-extractor": "7.61.2",
+				"@microsoft/tsdoc-config": "0.18.3",
+				"@sanity/browserslist-config": "1.0.5",
+				"@typescript/typescript6": "6.0.2",
+				"@vitejs/plugin-react": "6.4.0",
+				"browserslist": "4.30.0",
+				"jsonc-parser": "3.3.1",
+				"lightningcss": "1.33.0",
+				"obug": "3.0.0",
+				"package-manager-detector": "1.10.0",
+				"publint": "0.3.25",
+				"rolldown": "1.5.1",
+			},
+		},
+
 		"@sanity/types@7.1.0": {
 			"integrity": "sha512-K1yTKe0G8+95MXHIsGHK5egUDLbatkLRTdxMLXu2VNEDJUwB2U48bL9hJ0hhG2uvKjGGCEfTIvrO/HFa0tS99A==",
 			"engines": {"node": ">=22.21"},
@@ -10045,7 +10212,7 @@ snapshots:
 					"below": true,
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"typescript": {
@@ -11133,7 +11300,7 @@ snapshots:
 					"version": "0.23.11",
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"yaml": {
@@ -11848,6 +12015,34 @@ snapshots:
 			},
 		},
 
+		"@vitejs/plugin-react@6.4.0": {
+			"integrity": "sha512-U2On1kEbvl6L9okr8m5FMTwYmw/FWRStnoiDDJ0LrQFX7MlwliwaauD8xlBwCRGc+GcqqNdymcKd0fdDpAnbfw==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"peerDependencies": {
+				"@rolldown/plugin-babel": {
+					"specifier": "^0.1.7 || ^0.2.0 || ^0.3.0",
+					"version": "0.3.2",
+					"optional": true,
+				},
+				"babel-plugin-react-compiler": {
+					"specifier": "^1.0.0",
+					"version": "1.0.0",
+					"optional": true,
+				},
+				"oxc-transform-react": {
+					"specifier": ">=0.152.0 <0.165.0",
+					"optional": true,
+				},
+				"vite": {
+					"specifier": "^8.0.0",
+					"version": "8.4.1",
+				},
+			},
+			"dependencies": {
+				"@rolldown/pluginutils": "1.1.2",
+			},
+		},
+
 		"@vitest/expect@3.2.4": {
 			"integrity": "sha512-Io0yyORnB6sikFlt8QW5K7slY4OjqNX9jmJQ02QDda8lyM6B5oNgVWoSoKPac8/kgnCUzuHQKrSLtu/uOqqrig==",
 			"dependencies": {
@@ -12404,6 +12599,12 @@ snapshots:
 			"hasBin": true,
 		},
 
+		"baseline-browser-mapping@2.11.46": {
+			"integrity": "sha512-Jk24mGVzPSBapc3c6BQYCfVl0utM/TSF2m45rv7N751py9N6Xyfu+gDyAXEUxxREstjLmpCgHq4ucYuQaP9BQQ==",
+			"engines": {"node": ">=6.0.0"},
+			"hasBin": true,
+		},
+
 		"bcp-47-match@2.0.3": {
 			"integrity": "sha512-JtTezzbAibu8G0R9op9zb3vcWZd9JF6M0xOYGPn0fNCd7wOpRB1mU2mH9T8gaBGbAAyIIVgB2G7xG0GP98zMAQ==",
 		},
@@ -12478,7 +12679,7 @@ snapshots:
 			"peerDependencies": {
 				"browserslist": {
 					"specifier": "*",
-					"version": "4.29.6",
+					"version": "4.30.0",
 				},
 			},
 			"dependencies": {
@@ -12495,6 +12696,19 @@ snapshots:
 				"caniuse-lite": "1.0.30001826",
 				"electron-to-chromium": "1.5.490",
 				"node-releases": "2.0.65",
+				"update-browserslist-db": "1.4.0",
+			},
+		},
+
+		"browserslist@4.30.0": {
+			"integrity": "sha512-t4ozzUM4hG9tl8A7aKwCVFmXBSbKDkYeduivsnuYQ50ZremInN4uYkxAq4AnwqLxOp03cC4cMf3Dl2VkCxOUEQ==",
+			"engines": {"node": "^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7"},
+			"hasBin": true,
+			"dependencies": {
+				"baseline-browser-mapping": "2.11.46",
+				"caniuse-lite": "1.0.30001835",
+				"electron-to-chromium": "1.5.513",
+				"node-releases": "2.0.70",
 				"update-browserslist-db": "1.4.0",
 			},
 		},
@@ -12594,6 +12808,10 @@ snapshots:
 
 		"caniuse-lite@1.0.30001826": {
 			"integrity": "sha512-wTB+9tIbLro/BCXwLuNV1meHE4L9dS6dArMDwgYfNBPMYScqClHyGunhkCSDtHhe/69Xl0sHlKgBVZ+fNsYtWA==",
+		},
+
+		"caniuse-lite@1.0.30001835": {
+			"integrity": "sha512-IG9v1v4TDMba/t3JZ1D1z1N+t2WIkFg3OnHbYwKR0tgbFbDK86BjYKUF1tPV4AzSESzvrSEDCPHvNs6oL5oyww==",
 		},
 
 		"cardinal@2.1.1": {
@@ -12696,14 +12914,6 @@ snapshots:
 			},
 			"optionalDependencies": {
 				"fsevents": "2.3.3",
-			},
-		},
-
-		"chokidar@5.0.0": {
-			"integrity": "sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==",
-			"engines": {"node": ">= 20.19.0"},
-			"dependencies": {
-				"readdirp": "5.1.1",
 			},
 		},
 
@@ -13223,6 +13433,10 @@ snapshots:
 
 		"electron-to-chromium@1.5.490": {
 			"integrity": "sha512-I0dPyEsiaYAlbGJlr0SdRRGSWk9BpOz8AIo/4f93A6bAGuN3YafmT71rpss72SA05isaAkcAOYcW0F0H48om4Q==",
+		},
+
+		"electron-to-chromium@1.5.513": {
+			"integrity": "sha512-JVZ/CPo464h3W7kSoNzxEa4ddkBcHN+7g7Fb0TggXL/pWBDrAVqs01AH3eYrvUIsRxARl05Y2C42QYVVqFgYvA==",
 		},
 
 		"emoji-regex@10.6.0": {
@@ -14072,16 +14286,15 @@ snapshots:
 			},
 		},
 
-		"globby@16.2.4": {
-			"integrity": "sha512-c8B/VNLmxRcmqqenRA9t+9IyOjf9+V6lTxPaUJLqOCONdQkWZ0ETYgX0qbtJqPsgCNusT9MZ5Jeidw8Eb9tn2g==",
-			"engines": {"node": ">=20"},
+		"globby@17.0.0": {
+			"integrity": "sha512-g9tl6XCKBsYsGAuKvg8BismI/a8cx+hG0vnrLnX6yHv8AiHRJG6RguvnpMTY3H/JW1ahfBy7v++GvnoDIZKI/w==",
+			"engines": {"node": ">=22"},
 			"dependencies": {
 				"@sindresorhus/merge-streams": "4.0.0",
 				"fast-glob": "3.3.3",
-				"ignore": "7.0.16",
+				"ignore": "7.0.17",
 				"is-path-inside": "4.0.0",
 				"micromatch": "4.0.8",
-				"slash": "5.1.0",
 				"unicorn-magic": "0.4.1",
 			},
 		},
@@ -14392,8 +14605,8 @@ snapshots:
 			"engines": {"node": ">= 4"},
 		},
 
-		"ignore@7.0.16": {
-			"integrity": "sha512-52N+Y4HRMOJmbLmr+DqO4iSRyyB7N52gm7PWCT6h0p978+oKbqHCB7gIJIwZvBUsjlSdWbrBFqUSmIFNZMpn0A==",
+		"ignore@7.0.17": {
+			"integrity": "sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==",
 			"engines": {"node": ">= 4"},
 		},
 
@@ -15617,6 +15830,11 @@ snapshots:
 			"engines": {"node": ">=18"},
 		},
 
+		"node-releases@2.0.70": {
+			"integrity": "sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==",
+			"engines": {"node": ">=18"},
+		},
+
 		"normalize-path@3.0.0": {
 			"integrity": "sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==",
 			"engines": {"node": ">=0.10.0"},
@@ -16309,7 +16527,7 @@ snapshots:
 				},
 				"tsx": {
 					"specifier": "^4.8.1",
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"optional": true,
 				},
 				"yaml": {
@@ -17272,7 +17490,7 @@ snapshots:
 					"below": true,
 				},
 				"tsx": {
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"below": true,
 				},
 				"typescript": {
@@ -17607,11 +17825,6 @@ snapshots:
 		"slash@3.0.0": {
 			"integrity": "sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q==",
 			"engines": {"node": ">=8"},
-		},
-
-		"slash@5.1.0": {
-			"integrity": "sha512-ZA6oR3T/pEyuqwMgAKT0/hAv8oAXckzbkmR0UkUosQ+Mc4RxGoJkRmwHgHufaenlyAgE1Mxgpdcrf75y6XcnDg==",
-			"engines": {"node": ">=14.16"},
 		},
 
 		"smol-toml@1.5.2": {
@@ -18356,7 +18569,7 @@ snapshots:
 				},
 				"tsx": {
 					"specifier": "*",
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"optional": true,
 				},
 				"typescript": {
@@ -18396,8 +18609,8 @@ snapshots:
 			"integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
 		},
 
-		"tsx@4.23.15": {
-			"integrity": "sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==",
+		"tsx@4.23.16": {
+			"integrity": "sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==",
 			"engines": {"node": ">=18.0.0"},
 			"hasBin": true,
 			"dependencies": {
@@ -18618,15 +18831,28 @@ snapshots:
 			"integrity": "sha512-WPJuOnjI9FWDct4fB+ej4Mz8opLaw5CDcZ2t44tFZ0vIQVYWzBhWR3mkixuUj/A7+vY4V9+ApOZ2YYLwdgq46w==",
 			"hasBin": true,
 			"peerDependencies": {
-				"browserslist": {
-					"specifier": ">= 4.21.0",
-					"version": "4.29.6",
-				},
+				"browserslist": ">= 4.21.0",
 			},
 			"dependencies": {
 				"escalade": "3.2.0",
 				"picocolors": "1.1.1",
 			},
+			"snapshots": [
+				{
+					"peerDependencies": {
+						"browserslist": {
+							"version": "4.29.6",
+						},
+					},
+				},
+				{
+					"peerDependencies": {
+						"browserslist": {
+							"version": "4.30.0",
+						},
+					},
+				},
+			],
 		},
 
 		"uri-js@4.4.1": {
@@ -18856,7 +19082,7 @@ snapshots:
 				},
 				"tsx": {
 					"specifier": "^4.8.1",
-					"version": "4.23.15",
+					"version": "4.23.16",
 					"optional": true,
 				},
 				"yaml": {
@@ -19282,8 +19508,8 @@ snapshots:
 			"integrity": "sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==",
 		},
 
-		"zod-validation-error@5.0.0": {
-			"integrity": "sha512-hmk+pkyKq7Q71PiWVSDUc3VfpzpvcRHZ3QPw9yEMVvmtCekaMeOHnbr3WbxfrgEnQTv6haGP4cmv0Ojmihzsxw==",
+		"zod-validation-error@5.0.1": {
+			"integrity": "sha512-pYifbZ8p4ef3L7RR+oNNfSkw3kKk3PWu1rF58/VgB/X7Z1ZWXJB8oTKX87658tVZcJeO2NmS9YIWHVM4CPDa9w==",
 			"engines": {"node": ">=18.0.0"},
 			"peerDependencies": {
 				"zod": {
