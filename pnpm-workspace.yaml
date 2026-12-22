@@ -158,6 +158,7 @@ peerDependencyRules:
 preferWorkspacePackages: true
 
 trustPolicy: no-downgrade
+trustPolicyExcludePrune: true
 trustPolicyExclude:
   - '@octokit/endpoint@9.0.6'
   - '@octokit/plugin-paginate-rest@9.2.2'
@@ -172,3 +173,7 @@ trustPolicyExclude:
   - undici@5.29.0
   - undici-types@6.21.0
   - vite@6.4.1
+  # Published without the provenance evidence earlier releases carry (@sanity/cli deps);
+  # unversioned on purpose so future Renovate bumps don't break
+  - '@vercel/error-utils'
+  - '@vercel/frameworks'
