@@ -9,5 +9,7 @@ export default defineConfig({
     'process.env.NODE_ENV': 'production',
   },
   reactCompiler: {transform: 'oxc', target: '19'},
+  // `false` means "don't manage the field": `package.json#sideEffects` is hand-maintained
+  sideEffects: false,
   strictOptions: {noSanityClientPeerDependency: 'off'},
 })
