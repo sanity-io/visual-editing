@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.6
+
+### Patch Changes
+
+- [#3891](https://github.com/sanity-io/visual-editing/pull/3891) [`e12ce1e`](https://github.com/sanity-io/visual-editing/commit/e12ce1e3d9e1e90906df4de9c7a44465c8e22cd9) Thanks [@stipsan](https://github.com/stipsan)! - Update `@sanity/types` to `^6.28.2`. The standalone bundle now includes `@sanity/ui` 4.4.16 and `@sanity/client` 8.18.0.
+
 ## 2.0.5
 
 ### Patch Changes
