@@ -32,7 +32,7 @@ export function isSanityNode(node: SanityNode | SanityStegaNode): node is Sanity
  * @param second Second path to compare
  * @returns A common path
  */
-export function findCommonPath(first: string, second: string): string {
+function findCommonPath(first: string, second: string): string {
   let firstParts = first.split('.')
   let secondParts = second.split('.')
   const maxLength = Math.min(firstParts.length, secondParts.length)
@@ -52,7 +52,7 @@ export function findCommonPath(first: string, second: string): string {
  * @returns A single sanity node or undefined
  * @internal
  */
-export function findCommonSanityData(
+function findCommonSanityData(
   nodes: (SanityNode | SanityStegaNode)[],
 ): SanityNode | SanityStegaNode | undefined {
   // If there are no nodes, or inconsistent node types
@@ -285,7 +285,7 @@ export function isSanityArrayPath(path: string): boolean {
   return lastPathItem.includes('[')
 }
 
-export function getSanityNodeArrayPath(path: string): string | null {
+function getSanityNodeArrayPath(path: string): string | null {
   if (!isSanityArrayPath(path)) return null
 
   const split = path.split('.')

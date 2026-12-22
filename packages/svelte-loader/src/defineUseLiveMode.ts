@@ -10,6 +10,7 @@ export function defineUseLiveMode({
   studioUrlStore: ReturnType<typeof defineStudioUrlStore>
 }): UseLiveMode {
   return ({
+    // oxlint-disable-next-line typescript/no-deprecated
     allowStudioOrigin,
     client,
     onConnect,

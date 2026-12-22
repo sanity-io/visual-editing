@@ -1,5 +1,5 @@
 import {type ListenEvent} from '@sanity/client'
-import {merge, ReplaySubject, Subject, type Observable, type ObservedValueOf} from 'rxjs'
+import {merge, ReplaySubject, Subject, type Observable} from 'rxjs'
 
 import type {VisualEditingNode} from '../../types'
 
@@ -39,5 +39,3 @@ export function createSharedListener(comlink: VisualEditingNode): Observable<Sha
 
   return merge(incomingConnection$, incomingMutations$)
 }
-
-export type SharedListenerEvents = ObservedValueOf<ReturnType<typeof createSharedListener>>

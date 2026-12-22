@@ -6,10 +6,14 @@
   "ignoreIssues": {
     "packages/visual-editing/package.json": ["optionalPeerDependencies"],
     "pnpm-workspace.yaml": ["catalog"],
+    // `actor` is a mutable binding that starts out as `emptyActor`, not an alias of it.
+    "packages/visual-editing/src/optimistic/context.ts": ["duplicates"],
   },
   "workspaces": {
     ".": {
       "ignoreDependencies": [
+        // Puts the pinned pnpm on the PATH of turbo tasks.
+        "pnpm",
         // Invoked inside the `sh -c` of the `lint:packed` script, which knip doesn't parse.
         "publint",
       ],
@@ -31,7 +35,7 @@
       "entry": ["package.config.ts"],
     },
     "packages/react-loader": {
-      "entry": ["package.config.ts"],
+      "entry": ["package.config.ts", "src/rsc/index.react-server.ts"],
     },
     "packages/visual-editing-csm": {
       "entry": ["package.config.ts"],
@@ -40,8 +44,13 @@
       "entry": ["package.config.ts"],
     },
     "packages/visual-editing": {
-      "entry": ["package.config.ts", ".storybook/*.ts", "vitest.config.ts"],
-      "ignoreDependencies": ["@storybook/addon-links"],
+      "entry": [
+        "package.config.ts",
+        ".storybook/*.ts",
+        "vitest.config.ts",
+        "src/**/*.stories.tsx",
+        "src/**/*.{test,test-d}.{ts,tsx}",
+      ],
       "storybook": false,
       "vitest": false,
     },

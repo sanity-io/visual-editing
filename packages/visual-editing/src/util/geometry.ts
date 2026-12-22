@@ -13,7 +13,7 @@ export function getRect(element: Element): OverlayRect {
   return rect
 }
 
-export function offsetRect(rect: OverlayRect, px: number, axis: 'x' | 'y'): OverlayRect {
+function offsetRect(rect: OverlayRect, px: number, axis: 'x' | 'y'): OverlayRect {
   if (axis === 'x') {
     return {
       x: rect.x + px,
@@ -32,7 +32,7 @@ export function offsetRect(rect: OverlayRect, px: number, axis: 'x' | 'y'): Over
 }
 
 // Ref http://paulbourke.net/geometry/pointlineplane/
-export function rayIntersect(l1: Ray2D, l2: Ray2D): Point2D | false {
+function rayIntersect(l1: Ray2D, l2: Ray2D): Point2D | false {
   const {x1, y1, x2, y2} = l1
   const {x1: x3, y1: y3, x2: x4, y2: y4} = l2
 
@@ -66,7 +66,7 @@ export function rectEqual(r1: OverlayRect, r2: OverlayRect): boolean {
   return r1.x === r2.x && r1.y === r2.y && r1.w === r2.w && r1.h === r2.h
 }
 
-export function rayRectIntersections(line: Ray2D, rect: OverlayRect): Array<Point2D> | false {
+function rayRectIntersections(line: Ray2D, rect: OverlayRect): Array<Point2D> | false {
   const rectLines: Array<Ray2D> = [
     {x1: rect.x, y1: rect.y, x2: rect.x + rect.w, y2: rect.y},
     {
@@ -122,7 +122,7 @@ export function pointDist(p1: Point2D, p2: Point2D): number {
   return Math.sqrt(a * a + b * b)
 }
 
-export function pointInBounds(point: Point2D, bounds: OverlayRect): boolean {
+function pointInBounds(point: Point2D, bounds: OverlayRect): boolean {
   const withinX = point.x >= bounds.x && point.x <= bounds.x + bounds.w
   const withinY = point.y >= bounds.y && point.y <= bounds.y + bounds.h
 
