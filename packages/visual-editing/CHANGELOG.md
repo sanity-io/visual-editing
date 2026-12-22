@@ -1,5 +1,17 @@
 # Changelog
 
+## 6.3.0
+
+### Minor Changes
+
+- [#3838](https://github.com/sanity-io/visual-editing/pull/3838) [`7cb0193`](https://github.com/sanity-io/visual-editing/commit/7cb0193e5992b0cf5f9a5560f25cb8daedadd4d5) Thanks [@stipsan](https://github.com/stipsan)! - Accept `@sanity/types` v7. The dependency is now `^6.25.0 || ^7.0.0` (was `^6.25.0`), so apps on Sanity Studio v7 share their `@sanity/types` copy with `@sanity/visual-editing` instead of installing v6 alongside it, and apps on v6 keep sharing theirs.
+
+### Patch Changes
+
+- [#3914](https://github.com/sanity-io/visual-editing/pull/3914) [`63ca036`](https://github.com/sanity-io/visual-editing/commit/63ca036268c00fd890c954edb74d16f984abcdeb) Thanks [@stipsan](https://github.com/stipsan)! - Update `@sanity/ui` to `^4.4.16`, `@sanity/icons` to `^5.4.1` and `xstate` to `^5.33.5`.
+
+- [#3888](https://github.com/sanity-io/visual-editing/pull/3888) [`1740092`](https://github.com/sanity-io/visual-editing/commit/1740092f5385b94970b2f8adcdfa7b7ed4db9caf) Thanks [@angrynerd77](https://github.com/angrynerd77)! - Resolve the type of items in nested arrays (array → object → array), so the context menu shows the item's actions instead of "Unknown type".
+
 ## 6.2.3
 
 ### Patch Changes
