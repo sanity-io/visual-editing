@@ -743,8 +743,8 @@ snapshots:
 			"devDependencies": {
 				"@repo/package.config": "workspace:*",
 				"@sanity/client-v8": {
-					"specifier": "npm:@sanity/client@^8.17.0",
-					"version": "@sanity/client@8.17.0",
+					"specifier": "npm:@sanity/client@^8.18.0",
+					"version": "@sanity/client@8.18.0",
 				},
 				"@sanity/pkg-utils": "catalog:",
 				"@sanity/preview-url-secret": "workspace:*",
@@ -8109,7 +8109,7 @@ snapshots:
 			},
 			"dependencies": {
 				"@portabletext/types": "4.0.3",
-				"@sanity/client": "8.17.0",
+				"@sanity/client": "8.18.0",
 				"@sanity/color": "3.0.9",
 				"@sanity/icons": "5.4.0",
 				"@sanity/id-utils": "2.0.0",
@@ -8939,6 +8939,23 @@ snapshots:
 			"dependencies": {
 				"eventsource": "5.1.5",
 				"get-it": "9.7.0",
+				"obug": "3.0.0",
+				"rxjs": "7.8.2",
+			},
+		},
+
+		"@sanity/client@8.18.0": {
+			"integrity": "sha512-TnTpFoVOpiapDOHgEYwKcqjSB/Pp9ze3WJAX5BJ9BbXrT0bO+XtgoE8XKTszkI3rg8iZcxFPBrEvicZIi9CiHw==",
+			"engines": {"node": ">=22.12.0"},
+			"peerDependencies": {
+				"vitest": {
+					"version": "4.1.12",
+					"below": true,
+				},
+			},
+			"dependencies": {
+				"eventsource": "5.1.5",
+				"get-it": "9.8.0",
 				"obug": "3.0.0",
 				"rxjs": "7.8.2",
 			},
