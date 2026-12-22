@@ -65,6 +65,13 @@ export default mergeConfig(
       onlyBundle: false,
       // Fail the build if any bare import were to leak into the output.
       onlyImport: [],
+      // `@types/react` is CommonJS (`export =`), which rolldown-plugin-dts can't bundle. The
+      // public types don't reference React, so its imports tree-shake out of the `.d.ts`,
+      // and `onlyImport` fails the build if one ever survives.
+      dts: {
+        alwaysBundle: /^(?!react(?:\/|$))/,
+        neverBundle: /^react(?:\/|$)/,
+      },
     },
     // `@sanity/ui@4` ships its static styles as `@sanity/ui/styles.css`, which the bundled
     // `@sanity/visual-editing` overlays import. Extract it into `dist/styles.css` behind a

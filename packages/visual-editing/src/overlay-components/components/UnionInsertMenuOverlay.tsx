@@ -201,5 +201,3 @@ export const UnionInsertMenuOverlay: OverlayComponent<
     </Flex>
   )
 }
-
-export default UnionInsertMenuOverlay

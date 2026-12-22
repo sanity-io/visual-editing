@@ -29,7 +29,7 @@ import {
   getArrayRemovePatches,
 } from '../../util/mutations'
 
-export function getArrayRemoveAction(node: SanityNode, doc: OptimisticDocument): () => void {
+function getArrayRemoveAction(node: SanityNode, doc: OptimisticDocument): () => void {
   if (!node.type) throw new Error('Node type is missing')
   return () =>
     doc.patch(async ({getSnapshot}) => getArrayRemovePatches(node, (await getSnapshot())!))

@@ -350,7 +350,7 @@ export type ElementNode = HTMLElement | SVGElement
  * Object returned by node traversal
  * @internal
  */
-export interface SanityNodeElements {
+interface SanityNodeElements {
   element: ElementNode
   measureElement: ElementNode
 }
@@ -635,7 +635,7 @@ export interface ContextMenuProps {
 /**
  * @internal
  */
-export interface ContextMenuActionNode {
+interface ContextMenuActionNode {
   type: 'action'
   icon?: React.JSX.Element | React.ComponentType
   label: string
@@ -647,14 +647,14 @@ export interface ContextMenuActionNode {
 /**
  * @internal
  */
-export interface ContextMenuDividerNode {
+interface ContextMenuDividerNode {
   type: 'divider'
 }
 
 /**
  * @internal
  */
-export interface ContextMenuGroupNode {
+interface ContextMenuGroupNode {
   type: 'group'
   icon?: React.JSX.Element | React.ComponentType
   label: string
@@ -664,7 +664,7 @@ export interface ContextMenuGroupNode {
 /**
  * @internal
  */
-export interface ContextMenuCustomNode {
+interface ContextMenuCustomNode {
   type: 'custom'
   component: ComponentType<{
     boundaryElement: HTMLDivElement | null

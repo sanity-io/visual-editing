@@ -3,7 +3,7 @@ import type {Node} from '@sanity/comlink'
 import type {LoaderControllerMsg, LoaderNodeMsg} from '@sanity/presentation-comlink'
 
 /** @internal */
-export const comlinkListeners: Set<() => void> = new Set()
+const comlinkListeners: Set<() => void> = new Set()
 
 /** @internal */
 export let comlink: Node<LoaderNodeMsg, LoaderControllerMsg> | null = null

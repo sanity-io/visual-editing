@@ -79,11 +79,10 @@ function definePreviewUrl(previewUrl: string, workspaceName: string): PreviewUrl
     workspaceName === 'page-builder-demo' ||
     workspaceName === 'next'
   ) {
-    const {origin, pathname} = new URL(previewUrl)
     const previewMode = {
       enable: '/api/draft-mode/enable',
     } satisfies PreviewUrlResolverOptions['previewMode']
-    return {origin, preview: pathname, previewMode}
+    return {initial: previewUrl, previewMode}
   }
 
   return previewUrl
@@ -185,7 +184,7 @@ export default defineConfig([
     presentationTool({
       previewUrl: {
         ...(definePreviewUrl(urls['next-pages-router'], 'next') as PreviewUrlResolverOptions),
-        preview: '/pages-router/performance-test',
+        initial: new URL('/pages-router/performance-test', urls['next-pages-router']).href,
       },
     }),
     debugPlugin(),
