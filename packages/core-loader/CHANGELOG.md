@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.1
+
+### Patch Changes
+
+- [#3890](https://github.com/sanity-io/visual-editing/pull/3890) [`ebc5c53`](https://github.com/sanity-io/visual-editing/commit/ebc5c5356d4bf2db08d8b221aec27219a7069187) Thanks [@stipsan](https://github.com/stipsan)! - Update `@sanity/comlink` to `4.1.2` and `@sanity/presentation-comlink` to `2.2.6`.
+
 ## 2.3.0
 
 ### Minor Changes

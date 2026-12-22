@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.2.2
+
+### Patch Changes
+
+- Updated dependencies [[`ebc5c53`](https://github.com/sanity-io/visual-editing/commit/ebc5c5356d4bf2db08d8b221aec27219a7069187)]:
+  - @sanity/core-loader@2.3.1
+
 ## 3.2.1
 
 ### Patch Changes
