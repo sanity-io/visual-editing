@@ -730,12 +730,12 @@ snapshots:
 					"version": "8.17.0",
 				},
 				"@sanity/comlink": {
-					"specifier": "^4.0.3",
-					"version": "4.0.3",
+					"specifier": "^4.1.2",
+					"version": "4.1.2",
 				},
 				"@sanity/presentation-comlink": {
-					"specifier": "^2.2.3",
-					"version": "2.2.3",
+					"specifier": "^2.2.6",
+					"version": "2.2.6",
 				},
 				"@sanity/visual-editing-csm": "workspace:*",
 				"@sanity/visual-editing-types": "workspace:^",
@@ -829,8 +829,8 @@ snapshots:
 			"name": "@sanity/visual-editing",
 			"dependencies": {
 				"@sanity/comlink": {
-					"specifier": "^4.0.3",
-					"version": "4.0.3",
+					"specifier": "^4.1.2",
+					"version": "4.1.2",
 				},
 				"@sanity/icons": "catalog:",
 				"@sanity/mutate": {
@@ -838,8 +838,8 @@ snapshots:
 					"version": "0.18.4",
 				},
 				"@sanity/presentation-comlink": {
-					"specifier": "^2.2.3",
-					"version": "2.2.3",
+					"specifier": "^2.2.6",
+					"version": "2.2.6",
 				},
 				"@sanity/preview-url-secret": "workspace:*",
 				"@sanity/types": {
@@ -8423,13 +8423,13 @@ snapshots:
 			"engines": {"node": ">=18.0.0"},
 		},
 
-		"@sanity/comlink@4.0.3": {
-			"integrity": "sha512-gCnltbeB8BmXVLSr/6XHAA3tQmhJDMKXufOVRXYxAhIEv+5n9CtnxupjY5IzmdI+7v+G67TZV/8zCQhvaFlVww==",
+		"@sanity/comlink@4.1.2": {
+			"integrity": "sha512-Ci/zlZQBOLst/NQIV/AJGyjQCmlpd6Z0fvXyda+9Jz2xUeT1S7jRWH+4P5xIj/QKTc/L/UGWsYr5eOfuy2yPBg==",
 			"engines": {"node": ">=20.19 <22 || >=22.12"},
 			"dependencies": {
 				"rxjs": "7.8.2",
 				"uuid": "14.0.3",
-				"xstate": "5.33.4",
+				"xstate": "5.33.5",
 			},
 		},
 
@@ -8636,7 +8636,7 @@ snapshots:
 			"integrity": "sha512-F/MwFVc3fN8uVvCIGuTxHN5EVo148wLhjL7h/u6wbShWJGMKgcGx0n6MwfCPyi6ftpdvRXsPZVDgZ1GMeeBf2Q==",
 			"engines": {"node": ">=20.0.0"},
 			"dependencies": {
-				"@sanity/comlink": "4.0.3",
+				"@sanity/comlink": "4.1.2",
 			},
 		},
 
@@ -8831,8 +8831,8 @@ snapshots:
 			},
 		},
 
-		"@sanity/presentation-comlink@2.2.3": {
-			"integrity": "sha512-XRsLYFNq6DhMm+Ddt+lWzV4nuARmteYAYHrrbKFzpOpt9hCBsLjWbvTELxohEzhIFNoxbVBaRcY6GDB1/ANRFw==",
+		"@sanity/presentation-comlink@2.2.6": {
+			"integrity": "sha512-fKRzVRKbd2cgEXZJf3aKPD0fP9M0ESMxg1iJgKqLSzRwz+JeGlwcO/tcsXkep4wP2S63yza/hzJjT9d9I4ihKw==",
 			"engines": {"node": ">=20.19 <22 || >=22.12"},
 			"peerDependencies": {
 				"vitest": {
@@ -8842,9 +8842,9 @@ snapshots:
 			},
 			"dependencies": {
 				"@sanity/client": "8.17.0",
-				"@sanity/comlink": "4.0.3",
+				"@sanity/comlink": "4.1.2",
 				"@sanity/visual-editing-types": "link:packages/visual-editing-types",
-				"xstate": "5.33.4",
+				"xstate": "5.33.5",
 			},
 		},
 
@@ -9090,7 +9090,7 @@ snapshots:
 			"dependencies": {
 				"@sanity/bifur-client": "2.0.2",
 				"@sanity/client": "8.17.0",
-				"@sanity/comlink": "4.0.3",
+				"@sanity/comlink": "4.1.2",
 				"@sanity/diff-match-patch": "3.2.1",
 				"@sanity/diff-patch": "7.0.0",
 				"@sanity/id-utils": "1.1.0",
@@ -9136,7 +9136,7 @@ snapshots:
 			"dependencies": {
 				"@sanity/bifur-client": "2.0.2",
 				"@sanity/client": "8.17.0",
-				"@sanity/comlink": "4.0.3",
+				"@sanity/comlink": "4.1.2",
 				"@sanity/diff-match-patch": "3.2.1",
 				"@sanity/diff-patch": "7.0.0",
 				"@sanity/id-utils": "1.1.0",
@@ -17002,7 +17002,7 @@ snapshots:
 				"@sanity/cli": "8.38.1",
 				"@sanity/client": "8.17.0",
 				"@sanity/color": "3.0.9",
-				"@sanity/comlink": "4.0.3",
+				"@sanity/comlink": "4.1.2",
 				"@sanity/diff": "6.25.0",
 				"@sanity/diff-match-patch": "3.2.1",
 				"@sanity/diff-patch": "7.0.0",
@@ -17017,7 +17017,7 @@ snapshots:
 				"@sanity/migrate": "8.0.5",
 				"@sanity/mutate": "0.18.4",
 				"@sanity/mutator": "6.25.0",
-				"@sanity/presentation-comlink": "2.2.3",
+				"@sanity/presentation-comlink": "2.2.6",
 				"@sanity/preview-url-secret": "link:packages/preview-url-secret",
 				"@sanity/prism-groq": "1.1.2",
 				"@sanity/schema": "6.25.0",
@@ -18917,6 +18917,10 @@ snapshots:
 
 		"xstate@5.33.4": {
 			"integrity": "sha512-eGNMu3BNqU0Z85P+ouYG5OCZqIABU+QsW6vUieFt9p9gOGs3C+BL10Exg7XdRPSXPQKlP6XoYpYf93r9VmW8mQ==",
+		},
+
+		"xstate@5.33.5": {
+			"integrity": "sha512-i6lL5nZqAUo98TfvOsRETUJS9tlXfcmDuNuyZyNCIR8jIdVorqoMcce5pGyWwA6g2aagtWobCrMsNbd93xgjhg==",
 		},
 
 		"xtend@4.0.2": {
