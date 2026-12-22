@@ -3,16 +3,14 @@ import LinkTo from '@storybook/addon-links/react'
 export function Link(props: {
   children: React.ReactNode
   className?: string
-  kind?: string
-  story?: string
+  title?: string
   name?: string
 }): React.JSX.Element {
-  const {className, kind, story, name, children} = props
+  const {className, title, name, children} = props
 
   return (
     <LinkTo
-      kind={kind}
-      story={story}
+      title={title}
       name={name}
       // @ts-expect-error - this is supported, but the types won't tell you
       className={className}
