@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.6
+
+### Patch Changes
+
+- [#3891](https://github.com/sanity-io/visual-editing/pull/3891) [`e12ce1e`](https://github.com/sanity-io/visual-editing/commit/e12ce1e3d9e1e90906df4de9c7a44465c8e22cd9) Thanks [@stipsan](https://github.com/stipsan)! - Update `@sanity/types` to `^6.28.2`. The standalone bundle now includes `@sanity/ui` 4.4.16 and `@sanity/client` 8.18.0.
+
+## 2.0.5
+
+### Patch Changes
+
+- [#3890](https://github.com/sanity-io/visual-editing/pull/3890) [`ebc5c53`](https://github.com/sanity-io/visual-editing/commit/ebc5c5356d4bf2db08d8b221aec27219a7069187) Thanks [@stipsan](https://github.com/stipsan)! - Update `@sanity/comlink` to `4.1.2` and `@sanity/presentation-comlink` to `2.2.6`.
+
+- [#3774](https://github.com/sanity-io/visual-editing/pull/3774) [`2aed56e`](https://github.com/sanity-io/visual-editing/commit/2aed56e1ab64486ae3703fb9ce1b7a785904fc73) Thanks [@stipsan](https://github.com/stipsan)! - Upgrade `@sanity/ui` to ^4.4.12 so a `Popover` whose child forwards a null ref no longer crashes. A closed `Tooltip` does that.
+
 ## 2.0.4
 
 ### Patch Changes
