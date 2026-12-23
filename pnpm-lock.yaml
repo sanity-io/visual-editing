@@ -216,8 +216,8 @@ snapshots:
 					"version": "2.70.4",
 				},
 				"@sveltejs/package": {
-					"specifier": "^3.0.3",
-					"version": "3.0.3",
+					"specifier": "^4.0.0",
+					"version": "4.0.0",
 				},
 				"@sveltejs/vite-plugin-svelte": {
 					"specifier": "^7.4.0",
@@ -9879,25 +9879,44 @@ snapshots:
 			"engines": {"node": ">= 18.0.0"},
 		},
 
-		"@sveltejs/package@3.0.3": {
-			"integrity": "sha512-aOEPwEPZfsWau3RvtEQCORKpfwlJNBmIPY34hvhO4ZwqQMSqvP+FQRLvlgHbSdXervl88SapjlFoMim+l8IAXQ==",
-			"engines": {"node": ">=22"},
+		"@sveltejs/package@4.0.0": {
+			"integrity": "sha512-YnzxwmkOm9NR7dVAkTCbEhKFjTX0OW4AmAe4bnrplW35sKj86+sWNKBCZ11EQeUWhVGLdQEtQmg8DDtTt0kM9g==",
+			"engines": {"node": "^24.22.0 || >=26.9.0"},
 			"hasBin": true,
 			"peerDependencies": {
 				"svelte": {
-					"specifier": "^3.44.0 || ^4.0.0 || ^5.0.0-next.1",
+					"specifier": "^5.0.0",
 					"version": "5.63.0",
 				},
 				"typescript": {
-					"specifier": "^6.0.0",
+					"specifier": "^7.1.0",
 					"version": "6.0.3",
-					"optional": true,
+				},
+			},
+			"dependencies": {
+				"@sveltejs/acorn-typescript": "1.0.13",
+				"@sveltejs/ts-content-mapper": "0.2.2",
+				"acorn": "8.19.2",
+				"zimmerframe": "1.1.5",
+			},
+		},
+
+		"@sveltejs/ts-content-mapper@0.2.2": {
+			"integrity": "sha512-BgamNV0e1Pn+3sPRjkfsPCT0ny0YAYPcWJedRLt+bF0ZDw4G9vbvh1kVRxX2ILIcoc5yDAU74xlgXDr9/M3fbw==",
+			"peerDependencies": {
+				"svelte": {
+					"version": "5.63.0",
+					"below": true,
+				},
+				"typescript": {
+					"version": "6.0.3",
+					"below": true,
 				},
 			},
 			"dependencies": {
 				"@sveltejs/load-config": "0.2.4",
-				"chokidar": "6.0.1",
-				"svelte2tsx": "0.7.67",
+				"svelte2tsx": "0.7.68",
+				"vscode-jsonrpc": "8.2.1",
 			},
 		},
 
@@ -16571,8 +16590,8 @@ snapshots:
 			},
 		},
 
-		"svelte2tsx@0.7.67": {
-			"integrity": "sha512-s7NxuIvi3KcqVDYH6gEFL4VGt/mGjBxabxIujG465Zo75+PWHKRCmYuZMaxHwydEqG5UpuzAyNSfp0Y5Qnq/YA==",
+		"svelte2tsx@0.7.68": {
+			"integrity": "sha512-KY3LJvlReKo/IBvmT87C8NU67plFD/OX6BvQPCA5qbNjsEA7kvp0fe/fOSE4P9BKJSWK5zdGj2SNkyXigbmcpg==",
 			"peerDependencies": {
 				"svelte": {
 					"specifier": "^3.55 || ^4.0.0 || ^5.0.0",
@@ -17506,6 +17525,11 @@ snapshots:
 				"tinyglobby": "0.2.17",
 				"why-is-node-running": "3.2.1",
 			},
+		},
+
+		"vscode-jsonrpc@8.2.1": {
+			"integrity": "sha512-kdjOSJ2lLIn7r1rtrMbbNCHjyMPfRnowdKjBQ+mGq6NAW5QY2bEZC/khaC5OR8svbbjvLEaIXkOq45e2X9BIbQ==",
+			"engines": {"node": ">=14.0.0"},
 		},
 
 		"w3c-keyname@2.2.8": {
