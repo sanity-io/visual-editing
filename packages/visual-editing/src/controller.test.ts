@@ -252,4 +252,44 @@ describe('createOverlayController click interception', () => {
     expect(event.defaultPrevented).toBe(true)
     expect(messagesOfType(messages, 'overlay/blur')).toHaveLength(0)
   })
+
+  function sendIntersection(
+    target: Element,
+    entry: Partial<IntersectionObserverEntry>,
+  ) {
+    ioCallback?.(
+      [{target, isIntersecting: true, ...entry} as IntersectionObserverEntry],
+      {} as IntersectionObserver,
+    )
+  }
+
+  test('activates an element taller than the viewport once it fills it', () => {
+    const link = mountLink()
+    mountController(true)
+
+    // A 4000px element in a 900px viewport can never reach a 0.3
+    // intersection ratio. A sliver on screen is not enough...
+    sendIntersection(link, {
+      intersectionRatio: 0.01,
+      intersectionRect: {height: 40} as DOMRectReadOnly,
+      rootBounds: {height: 900} as DOMRectReadOnly,
+    })
+    hover(link)
+    const sliverClick = new MouseEvent('click', {bubbles: true, cancelable: true, button: 0})
+    link.dispatchEvent(sliverClick)
+    expect(sliverClick.defaultPrevented).toBe(false)
+    expect(messagesOfType(messages, 'element/click')).toHaveLength(0)
+
+    // ...but filling the viewport is, even below a 0.3 ratio.
+    sendIntersection(link, {
+      intersectionRatio: 0.225,
+      intersectionRect: {height: 900} as DOMRectReadOnly,
+      rootBounds: {height: 900} as DOMRectReadOnly,
+    })
+    hover(link)
+    const tallClick = new MouseEvent('click', {bubbles: true, cancelable: true, button: 0})
+    link.dispatchEvent(tallClick)
+    expect(tallClick.defaultPrevented).toBe(true)
+    expect(messagesOfType(messages, 'element/click')).toHaveLength(1)
+  })
 })

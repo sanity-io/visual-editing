@@ -554,7 +554,7 @@ export function createOverlayController({
       const {target} = entry
       const match = isElementNode(target) && elementsMap.get(target)
       if (!match) continue
-      if (entry.isIntersecting) {
+      if (isVisibleEnough(entry)) {
         activateElement(match)
       } else {
         deactivateElement(match)
@@ -619,10 +619,24 @@ export function createOverlayController({
     }
   }
 
+  // An element counts as visible when 30% of it is on screen, or when the
+  // visible part fills 30% of the viewport height. The second condition
+  // covers elements taller than ~3.3x the viewport, whose visible share can
+  // never reach 30% of the element itself.
+  function isVisibleEnough(entry: IntersectionObserverEntry) {
+    if (!entry.isIntersecting) return false
+    if (entry.intersectionRatio >= 0.3) return true
+    const rootHeight = entry.rootBounds?.height
+    if (!rootHeight) return !(entry.intersectionRatio >= 0)
+    return entry.intersectionRect.height >= rootHeight * 0.3
+  }
+
   function activate() {
     if (activated) return
     io = new IntersectionObserver(handleIntersection, {
-      threshold: 0.3,
+      // Stepped thresholds so tall elements report as they scroll into
+      // view, not only when 30% of the element itself is visible.
+      threshold: Array.from({length: 31}, (_, i) => i / 100),
     })
     elementSet.forEach((element) => io!.observe(element))
     handler({
