@@ -3,8 +3,8 @@ import {describe, expect, test, vi} from 'vitest'
 
 import {createQueryStore} from '../../src/createQueryStore/universal'
 
-/** `loadQuery` and the options it passes to `client.fetch`, with stega on or off in the client's config. */
-function setup(enabled: boolean) {
+/** A client with stega on or off in its config, and a stub for its `fetch`. */
+function stubClient(enabled: boolean) {
   const client = createClient({
     projectId: 'abc123',
     dataset: 'production',
@@ -17,6 +17,11 @@ function setup(enabled: boolean) {
   const withConfig = client.withConfig.bind(client)
   client.withConfig = (config) => Object.assign(withConfig(config), {fetch}) as SanityClient
   client.fetch = fetch
+  return {client, fetch}
+}
+
+function setup(enabled: boolean) {
+  const {client, fetch} = stubClient(enabled)
   const {loadQuery, setServerClient} = createQueryStore({client: false, ssr: true})
   setServerClient(client)
   return {loadQuery, fetch}
@@ -37,5 +42,14 @@ describe('loadQuery with published content', () => {
     const {loadQuery, fetch} = setup(config)
     await loadQuery('*[0].title')
     expect(fetch).toHaveBeenCalledWith('*[0].title', {}, expect.objectContaining({stega: config}))
+  })
+
+  test('leaves stega to the client when the store is created with one', async () => {
+    const {client, fetch} = stubClient(true)
+    const {loadQuery} = createQueryStore({client})
+    await loadQuery('*[0].title')
+    expect(fetch.mock.calls[0]![2].stega).toBeUndefined()
+    await loadQuery('*[0].title', {}, {stega: false})
+    expect(fetch.mock.calls[1]![2].stega).toBe(false)
   })
 })

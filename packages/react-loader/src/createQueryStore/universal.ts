@@ -42,9 +42,7 @@ export const createQueryStore = (options: CreateQueryStoreOptions): QueryStore =
     const stega =
       typeof options.stega === 'boolean'
         ? options.stega
-        : (options.stega?.enabled ??
-          unstable__serverClient.instance?.config().stega?.enabled ??
-          false)
+        : (options.stega?.enabled ?? unstable__serverClient.instance?.config().stega?.enabled)
     const perspective =
       options.perspective || unstable__serverClient.instance?.config().perspective || 'published'
     const variant = options.variant || undefined
