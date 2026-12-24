@@ -84,7 +84,7 @@ export const createQueryStore = (options: CreateQueryStoreOptions): QueryStore =
     }
 
     const {result, resultSourceMap} = await unstable__cache.instance.fetch<QueryResponseResult>(
-      JSON.stringify({query, params, perspective, variant, options: {stega}}),
+      JSON.stringify({query, params, perspective, variant, stega}),
     )
     // @ts-expect-error - update typings
     return resultSourceMap ? {data: result, sourceMap: resultSourceMap} : {data: result}
