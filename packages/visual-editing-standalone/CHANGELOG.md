@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.8
+
+### Patch Changes
+
+- [#3932](https://github.com/sanity-io/visual-editing/pull/3932) [`95d7024`](https://github.com/sanity-io/visual-editing/commit/95d7024904d78ad2206abfc5dbf2c4b264ffc32a) Thanks [@stipsan](https://github.com/stipsan)! - Update the bundled dependencies. The bundle now includes `motion` 15.0.4.
+
+- [#3940](https://github.com/sanity-io/visual-editing/pull/3940) [`0aa78ff`](https://github.com/sanity-io/visual-editing/commit/0aa78ff13cfb7daeade08fbbdc3f230997e3991c) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - Update bundled dependencies.
+
 ## 2.0.7
 
 ### Patch Changes

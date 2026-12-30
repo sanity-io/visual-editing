@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.3.0
+
+### Minor Changes
+
+- [#3932](https://github.com/sanity-io/visual-editing/pull/3932) [`95d7024`](https://github.com/sanity-io/visual-editing/commit/95d7024904d78ad2206abfc5dbf2c4b264ffc32a) Thanks [@stipsan](https://github.com/stipsan)! - Accept `@sveltejs/kit` 3. The peer dependency is now `2.x || 3.x` (was `2.x`).
+
+### Patch Changes
+
+- [#3932](https://github.com/sanity-io/visual-editing/pull/3932) [`95d7024`](https://github.com/sanity-io/visual-editing/commit/95d7024904d78ad2206abfc5dbf2c4b264ffc32a) Thanks [@stipsan](https://github.com/stipsan)! - Update `fast-deep-equal` to 3.1.5.
+
+- [#3932](https://github.com/sanity-io/visual-editing/pull/3932) [`95d7024`](https://github.com/sanity-io/visual-editing/commit/95d7024904d78ad2206abfc5dbf2c4b264ffc32a) Thanks [@stipsan](https://github.com/stipsan)! - Drop the direct `@sanity/visual-editing-types` dependency. The published declarations no longer import it, and get its types through `@sanity/core-loader`.
+
+- [#3932](https://github.com/sanity-io/visual-editing/pull/3932) [`95d7024`](https://github.com/sanity-io/visual-editing/commit/95d7024904d78ad2206abfc5dbf2c4b264ffc32a) Thanks [@stipsan](https://github.com/stipsan)! - Build the Svelte exports with `@sveltejs/package` 4. Runtime files now live in `dist/src` (`dist-svelte/src` for `@sanity/visual-editing/svelte`) and declarations in `dist/types`, and the package entry points point there. The `Handle` type returned by `handlePreview`, `handleLoadQuery` and `createRequestHandler` now resolves with both SvelteKit 2 and 3.
+
 ## 3.2.4
 
 ### Patch Changes
