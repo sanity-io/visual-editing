@@ -1,0 +1,83 @@
+name: pnpm update
+
+# Complements Renovate (see renovate.yml): batches every in-range update, including
+# transitive dependencies, into a single pull request.
+
+on:
+  schedule:
+    - cron: '0 5 * * 1-5' # Weekdays at 05:00 UTC (06:00 Europe/Oslo in winter)
+  workflow_dispatch:
+    inputs:
+      allow-immature-versions:
+        description: >-
+          Allow required versions younger than the minimum release age. The update PR then adds
+          minimumReleaseAgeExclude entries that need human review, because the minimum release age
+          gate protects against supply-chain worm attacks.
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}
+
+permissions:
+  contents: read # for checkout
+
+jobs:
+  update:
+    if: github.repository == 'sanity-io/visual-editing' # Don't run on forks
+    runs-on: ubuntu-latest
+    steps:
+      # Pull requests opened with GITHUB_TOKEN don't trigger CI, so use the app token instead
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.ECOSPARK_CLIENT_ID }}
+          private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
+          permission-contents: write # to push the update branch
+          permission-pull-requests: write # to open the pull request
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          cache: pnpm
+          node-version: lts/*
+      - uses: pnpm/update@5bd0720faaf9d3a74c4f8363b069a602a532ac4b # v0.1.1
+        env:
+          # Fail when an update requires a version that is too young, unless a manual run opts in
+          PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true && 'false' || 'true' }}
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          update-deps: ranges
+          changesets: true
+          # Keep the `chore` type: with `fix` or `feat`, changesets-from-conventional-commits.yml
+          # would add a second changeset on top of the one pnpm generates.
+          commit-message: 'chore(deps): update dependencies (pnpm update)'
+          pr-title: 'chore(deps): update dependencies (pnpm update)'
+          # - Typegen and type-aware linting need the built packages.
+          # - pnpm's changeset leaves out devDependencies, but some of them are bundled into the
+          #   published packages. The build records those in `inlinedDependencies`, so a change there
+          #   needs a changeset too. Turbo cache hits don't update that field: don't add TURBO_TOKEN.
+          # - Lint errors that can't be auto-fixed don't stop the pull request, CI reports them there.
+          post-update: |
+            pnpm build
+
+            bundled=$(
+              for manifest in packages/*/package.json; do
+                before=$(git show "HEAD:$manifest" | jq -cS .inlinedDependencies)
+                after=$(jq -cS .inlinedDependencies "$manifest")
+                if [ "$before" != "$after" ]; then
+                  jq -r '"\"\(.name)\": patch"' "$manifest"
+                fi
+              done
+            )
+            if [ -n "$bundled" ]; then
+              printf -- '---\n%s\n---\n\nUpdate bundled dependencies.\n' "$bundled" \
+                > ".changeset/pnpm-update-bundled-$GITHUB_RUN_ID.md"
+            fi
+
+            pnpm typegen
+            pnpm lint:fix || echo "::warning::oxlint reported issues it could not fix"
+            pnpm format
