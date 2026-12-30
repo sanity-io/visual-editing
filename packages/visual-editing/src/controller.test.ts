@@ -384,6 +384,36 @@ describe('createOverlayController click interception', () => {
     expect(observeSpy).toHaveBeenCalledWith(link)
   })
 
+  test('re-checks every partially visible element sharing a resized measure element', () => {
+    const wrapper = document.createElement('div')
+    const first = document.createElement('a')
+    const second = document.createElement('a')
+    for (const link of [first, second]) {
+      link.dataset['sanity'] = sanityAttr
+      link.style.display = 'inline'
+      wrapper.appendChild(link)
+    }
+    document.body.appendChild(wrapper)
+    mounted.push(wrapper)
+    mountController(true)
+
+    const sliver = {
+      intersectionRatio: 0.0001,
+      intersectionRect: {height: 20} as DOMRectReadOnly,
+      rootBounds: null,
+    }
+    sendIntersection(first, sliver)
+    sendIntersection(second, sliver)
+
+    observeSpy.mockClear()
+    messages.length = 0
+    roCallback?.([{target: wrapper} as unknown as ResizeObserverEntry], {} as ResizeObserver)
+
+    expect(observeSpy).toHaveBeenCalledWith(first)
+    expect(observeSpy).toHaveBeenCalledWith(second)
+    expect(messagesOfType(messages, 'element/updateRect')).toHaveLength(2)
+  })
+
   test('repeated intersection callbacks keep the hover state balanced', () => {
     const link = mountLink()
     mountController(true)
