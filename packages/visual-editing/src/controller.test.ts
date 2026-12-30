@@ -253,10 +253,7 @@ describe('createOverlayController click interception', () => {
     expect(messagesOfType(messages, 'overlay/blur')).toHaveLength(0)
   })
 
-  function sendIntersection(
-    target: Element,
-    entry: Partial<IntersectionObserverEntry>,
-  ) {
+  function sendIntersection(target: Element, entry: Partial<IntersectionObserverEntry>) {
     ioCallback?.(
       [{target, isIntersecting: true, ...entry} as IntersectionObserverEntry],
       {} as IntersectionObserver,
