@@ -15,6 +15,7 @@ const sanityAttr = createDataAttribute({
 const observed = new Set<Element>()
 const observeSpy = vi.fn()
 let ioCallback: IntersectionObserverCallback | undefined
+let roCallback: ResizeObserverCallback | undefined
 
 function activateObserved() {
   ioCallback?.(
@@ -43,6 +44,7 @@ describe('createOverlayController click interception', () => {
     observed.clear()
     observeSpy.mockClear()
     ioCallback = undefined
+    roCallback = undefined
     messages = []
     setInterceptClicks(true)
     vi.stubGlobal(
@@ -60,6 +62,17 @@ describe('createOverlayController click interception', () => {
         }
         constructor(callback: IntersectionObserverCallback) {
           ioCallback = callback
+        }
+      },
+    )
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = () => {}
+        unobserve = () => {}
+        disconnect = () => {}
+        constructor(callback: ResizeObserverCallback) {
+          roCallback = callback
         }
       },
     )
@@ -325,6 +338,50 @@ describe('createOverlayController click interception', () => {
     link.dispatchEvent(tallClick)
     expect(tallClick.defaultPrevented).toBe(true)
     expect(messagesOfType(messages, 'element/click')).toHaveLength(1)
+  })
+
+  test('deactivates a large element once scrolling leaves only a sliver of it', () => {
+    const link = mountLink()
+    mountController(true)
+
+    sendIntersection(link, {
+      intersectionRatio: 0.0009,
+      intersectionRect: {height: window.innerHeight} as DOMRectReadOnly,
+      rootBounds: null,
+    })
+    expect(messagesOfType(messages, 'element/activate')).toHaveLength(1)
+
+    observeSpy.mockClear()
+    window.dispatchEvent(new Event('scroll'))
+    expect(observeSpy).toHaveBeenCalledWith(link)
+
+    sendIntersection(link, {
+      intersectionRatio: 0.0001,
+      intersectionRect: {height: 20} as DOMRectReadOnly,
+      rootBounds: null,
+    })
+    expect(messagesOfType(messages, 'element/deactivate')).toHaveLength(1)
+
+    hover(link)
+    const event = new MouseEvent('click', {bubbles: true, cancelable: true, button: 0})
+    link.dispatchEvent(event)
+    expect(event.defaultPrevented).toBe(false)
+    expect(messagesOfType(messages, 'element/click')).toHaveLength(0)
+  })
+
+  test('re-checks a partially visible element when its layout changes', () => {
+    const link = mountLink()
+    mountController(true)
+
+    sendIntersection(link, {
+      intersectionRatio: 0.0001,
+      intersectionRect: {height: 20} as DOMRectReadOnly,
+      rootBounds: null,
+    })
+
+    observeSpy.mockClear()
+    roCallback?.([{target: link} as unknown as ResizeObserverEntry], {} as ResizeObserver)
+    expect(observeSpy).toHaveBeenCalledWith(link)
   })
 
   test('repeated intersection callbacks keep the hover state balanced', () => {

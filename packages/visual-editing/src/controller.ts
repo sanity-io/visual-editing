@@ -44,10 +44,10 @@ export function createOverlayController({
   const elementSet = new Set<ElementNode>()
   // Elements that currently have their event handlers attached
   const activeElements = new WeakSet<ElementNode>()
-  // Elements intersecting the viewport without being visible enough yet. The
-  // IntersectionObserver only reports threshold crossings, which an extremely
-  // large element may never make, so these are re-observed on scroll and resize.
-  const pendingElements = new Set<ElementNode>()
+  // Partially visible elements. The IntersectionObserver only reports threshold
+  // crossings, which an extremely large element may never make, so these are
+  // re-observed on scroll, resize and layout changes.
+  const intersectingElements = new Set<ElementNode>()
   // Weakmap keyed by measureElement to find associated element
   const measureElements = new WeakMap<ElementNode, ElementNode>()
   // Weakmap for storing user set cursor styles per element
@@ -482,7 +482,7 @@ export function createOverlayController({
       const {id, handlers} = overlayElement
       removeEventHandlers(element, handlers)
       activeElements.delete(element)
-      pendingElements.delete(element)
+      intersectingElements.delete(element)
       ro.unobserve(element)
       elementsMap.delete(element)
       elementSet.delete(element)
@@ -555,6 +555,7 @@ export function createOverlayController({
         const element = measureElements.get(target)
         if (!element) return
         updateRect(element)
+        reobserveIfIntersecting(element)
       }
     }
   }
@@ -565,20 +566,19 @@ export function createOverlayController({
       const {target} = entry
       const match = isElementNode(target) && elementsMap.get(target)
       if (!match) continue
-      if (isVisibleEnough(entry)) {
-        pendingElements.delete(target)
-        activateElement(match)
+      const wasIntersecting = intersectingElements.has(target)
+      // Above a 0.3 ratio the observer's own thresholds report every change
+      if (entry.isIntersecting && entry.intersectionRatio < 0.3) {
+        intersectingElements.add(target)
       } else {
-        const wasPending = pendingElements.has(target)
-        if (entry.isIntersecting) {
-          pendingElements.add(target)
-        } else {
-          pendingElements.delete(target)
-        }
-        // Re-observed pending elements report on every scroll; they are already inactive
-        if (!(wasPending && entry.isIntersecting)) {
-          deactivateElement(match)
-        }
+        intersectingElements.delete(target)
+      }
+      if (isVisibleEnough(entry)) {
+        activateElement(match)
+      } else if (activeElements.has(target) || !wasIntersecting || !entry.isIntersecting) {
+        deactivateElement(match)
+        // Keep watching its size, as layout changes can make it visible without scrolling
+        if (entry.isIntersecting) ro.observe(match.elements.measureElement)
       }
     }
   }
@@ -611,15 +611,21 @@ export function createOverlayController({
     })
   }
 
-  function recheckPendingElements() {
-    for (const element of pendingElements) {
-      io?.unobserve(element)
-      io?.observe(element)
-    }
+  function reobserve(element: ElementNode) {
+    io?.unobserve(element)
+    io?.observe(element)
+  }
+
+  function reobserveIfIntersecting(element: ElementNode) {
+    if (intersectingElements.has(element)) reobserve(element)
+  }
+
+  function recheckIntersectingElements() {
+    intersectingElements.forEach(reobserve)
   }
 
   function handleWindowResize() {
-    recheckPendingElements()
+    recheckIntersectingElements()
     for (const element of elementSet) {
       updateRect(element)
     }
@@ -635,7 +641,7 @@ export function createOverlayController({
   }
 
   function handleWindowScroll(event: Event) {
-    recheckPendingElements()
+    recheckIntersectingElements()
     const {target} = event
 
     if (target === window.document || !isElementNode(target)) {
@@ -678,7 +684,7 @@ export function createOverlayController({
   function deactivate() {
     if (!activated) return
     io?.disconnect()
-    pendingElements.clear()
+    intersectingElements.clear()
     elementSet.forEach((element) => {
       const overlayElement = elementsMap.get(element)
       if (overlayElement) {
