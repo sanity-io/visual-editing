@@ -4,7 +4,7 @@
   "globalDependencies": [".npmrc", "**/.env.*local", "pnpm-lock.yaml"],
   "tasks": {
     "build": {
-      "outputs": [".svelte-kit/**", "dist/**", "dist-svelte/**"],
+      "outputs": [".svelte-kit/**", "node_modules/$app/**", "dist/**", "dist-svelte/**"],
       "dependsOn": ["^build"]
     },
     "test": {

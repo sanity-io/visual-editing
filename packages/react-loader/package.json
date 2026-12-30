@@ -98,15 +98,14 @@
   "dependencies": {
     "@sanity/client": "catalog:",
     "@sanity/core-loader": "workspace:^",
-    "@sanity/visual-editing-csm": "workspace:^",
-    "@sanity/visual-editing-types": "workspace:^"
+    "@sanity/visual-editing-csm": "workspace:^"
   },
   "devDependencies": {
     "@repo/package.config": "workspace:*",
     "@sanity/pkg-utils": "catalog:",
     "@sanity/tsconfig": "catalog:",
     "@types/react": "catalog:",
-    "fast-deep-equal": "3.1.3",
+    "fast-deep-equal": "3.1.5",
     "react": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
@@ -119,6 +118,6 @@
     "node": ">=18"
   },
   "inlinedDependencies": {
-    "fast-deep-equal": "3.1.3"
+    "fast-deep-equal": "3.1.5"
   }
 }

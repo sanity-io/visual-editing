@@ -1,10 +1,12 @@
 import type {SanityClientLike} from '@sanity/core-loader'
 import {handlePreview} from '@sanity/visual-editing/svelte'
-import {type Handle} from '@sveltejs/kit'
 import {sequence} from '@sveltejs/kit/hooks'
 
 import {loadQuery as defaultLoadQuery, unstable__serverClient} from './createQueryStore'
 import type {HandleOptions} from './types'
+
+// Kit 3 moved `Handle` out of `@sveltejs/kit`, `sequence` returns it in both 2 and 3
+type Handle = ReturnType<typeof sequence>
 
 /**
  * @beta

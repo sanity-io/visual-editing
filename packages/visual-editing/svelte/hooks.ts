@@ -1,9 +1,13 @@
 import crypto from 'crypto'
 
 import {validatePreviewUrl} from '@sanity/preview-url-secret'
-import {redirect as defaultRedirect, error, type Handle} from '@sveltejs/kit'
+import {redirect as defaultRedirect, error} from '@sveltejs/kit'
+import type {sequence} from '@sveltejs/kit/hooks'
 
 import type {HandlePreviewOptions} from './types'
+
+// Kit 3 moved `Handle` out of `@sveltejs/kit`, `sequence` returns it in both 2 and 3
+type Handle = ReturnType<typeof sequence>
 
 /**
  * @public
