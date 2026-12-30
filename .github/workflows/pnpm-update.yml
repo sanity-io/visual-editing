@@ -35,7 +35,7 @@ jobs:
           client-id: ${{ vars.ECOSPARK_CLIENT_ID }}
           private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
           permission-contents: write # to push the update branch
-          permission-pull-requests: write # to open the pull request
+          permission-pull-requests: write # to open the pull request and enable automerge
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -44,14 +44,13 @@ jobs:
         with:
           cache: pnpm
           node-version: lts/*
-      # Opt-in for manual runs only. Leave the variable unset otherwise, so pnpm stays strict and
-      # fails when an update requires a version that is too young.
-      - name: Allow immature versions
-        if: github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true
-        run: echo "PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT=false" >> "$GITHUB_ENV"
       - uses: pnpm/update@5bd0720faaf9d3a74c4f8363b069a602a532ac4b # v0.1.1
+        env:
+          # Fail when an update requires a version that is too young, unless a manual run opts in
+          PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true && 'false' || 'true' }}
         with:
           token: ${{ steps.app-token.outputs.token }}
+          branch: chore/update-dependencies # keep in sync with the automerge step
           update-deps: ranges
           changesets: true
           # Keep the `chore` type: with `fix` or `feat`, changesets-from-conventional-commits.yml
@@ -83,3 +82,17 @@ jobs:
             pnpm typegen
             pnpm lint:fix || echo "::warning::oxlint reported issues it could not fix"
             pnpm format
+      - name: Enable automerge on Pull Request
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: chore/update-dependencies
+        run: |
+          # `--head` also matches branches with the same name on forks, so leave those out
+          PR_NUMBER=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository \
+            --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')
+          if [ -z "$PR_NUMBER" ]; then
+            echo "No open update pull request."
+            exit 0
+          fi
+          gh pr merge --squash --auto "$PR_NUMBER"
