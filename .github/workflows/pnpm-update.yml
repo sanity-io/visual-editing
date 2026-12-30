@@ -88,11 +88,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
           BRANCH: chore/update-dependencies
         run: |
-          # `--head` also matches branches with the same name on forks, so leave those out
-          PR_NUMBER=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository \
-            --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')
+          # `--head` also matches branches with the same name on forks, so leave those out. Automerge
+          # stays enabled when a later run updates the branch, so there may be nothing left to do.
+          PR_NUMBER=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository,autoMergeRequest \
+            --jq 'map(select((.isCrossRepository | not) and .autoMergeRequest == null)) | .[0].number // empty')
           if [ -z "$PR_NUMBER" ]; then
-            echo "No open update pull request."
+            echo "No open update pull request that needs automerge enabled."
             exit 0
           fi
           gh pr merge --squash --auto "$PR_NUMBER"
