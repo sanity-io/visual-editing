@@ -43,6 +43,44 @@ export type Image2 = {
   _type: 'image'
 }
 
+export type SanityReleaseMetadata = {
+  _type: 'sanity.releaseMetadata'
+  title?: string
+  description?: string
+  releaseType?: 'asap' | 'scheduled' | 'undecided'
+  intendedPublishAt?: string
+  cardinality?: 'many' | 'one'
+}
+
+export type SystemRelease = {
+  _id: string
+  _type: 'system.release'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name?: string
+  state?:
+    | 'active'
+    | 'archiving'
+    | 'unarchiving'
+    | 'archived'
+    | 'published'
+    | 'publishing'
+    | 'scheduled'
+    | 'scheduling'
+  error?: {
+    message?: string
+  }
+  publishAt?: string
+  publishedAt?: string
+  metadata?: SanityReleaseMetadata
+  finalDocumentStates?: Array<{
+    id?: string
+    _key: string
+  }>
+  userId?: string
+}
+
 export type PageSectionReference = {
   _ref: string
   _type: 'reference'
@@ -453,6 +491,8 @@ export type AllSanitySchemaTypes =
   | Image1
   | Rotations
   | Image2
+  | SanityReleaseMetadata
+  | SystemRelease
   | PageSectionReference
   | Section
   | SectionStyle
@@ -732,14 +772,14 @@ export type PageQueryResult = {
 // Variable: pageSlugs
 // Query: *[_type == "page" && defined(slug.current)]{"slug": slug.current}
 export type PageSlugsResult = Array<{
-  slug: string | null
+  slug: string
 }>
 
 // Source: src/app/product/[slug]/page.tsx
 // Variable: productSlugsQuery
 // Query: *[_type == "product" && defined(slug.current)]{"slug": slug.current}
 export type ProductSlugsQueryResult = Array<{
-  slug: string | null
+  slug: string
 }>
 
 // Source: src/app/product/[slug]/page.tsx
@@ -855,7 +895,11 @@ export type ProductsPageQueryResult = Array<{
     _type: 'block'
     _key: string
   }> | null
-  slug: Slug | null
+  slug: {
+    _type: 'slug'
+    current: string
+    source?: string
+  }
   media: {
     asset?: SanityImageAssetReference
     media?: unknown
@@ -871,7 +915,7 @@ export type ProductsPageQueryResult = Array<{
 // Variable: projectSlugsQuery
 // Query: *[_type == "project" && defined(slug.current)]{"slug": slug.current}
 export type ProjectSlugsQueryResult = Array<{
-  slug: string | null
+  slug: string
 }>
 
 // Source: src/app/project/[slug]/page.tsx
@@ -897,12 +941,15 @@ export type ProjectsPageQueryResult = Array<{
   _updatedAt: string
   _rev: string
   title?: string
-  slug?: Slug
+  slug: {
+    _type: 'slug'
+    current: string
+    source?: string
+  }
 }>
 
 // Query TypeMap
-import '@sanity/client'
-declare module '@sanity/client' {
+declare global {
   interface SanityQueries {
     '\n  *[_type == "dndTestPage"]{\n    _id,\n    title,\n    children\n  }[0]\n': DndPageQueryResult
     '\n  *[_id == "siteSettings"][0]{\n  title,\n  description,\n  copyrightText\n}': LayoutQueryResult
@@ -916,4 +963,8 @@ declare module '@sanity/client' {
     '*[_type == "project" && slug.current == $slug][0]': ProjectPageQueryResult
     '*[_type == "project" && defined(slug.current)]': ProjectsPageQueryResult
   }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module '@sanity/client' {
+  interface SanityQueries extends globalThis.SanityQueries {}
 }

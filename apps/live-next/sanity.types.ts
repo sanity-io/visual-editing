@@ -15,6 +15,44 @@
 export declare const internalGroqTypeReferenceTo: unique symbol
 
 // Source: schema.json
+export type SanityReleaseMetadata = {
+  _type: 'sanity.releaseMetadata'
+  title?: string
+  description?: string
+  releaseType?: 'asap' | 'scheduled' | 'undecided'
+  intendedPublishAt?: string
+  cardinality?: 'many' | 'one'
+}
+
+export type SystemRelease = {
+  _id: string
+  _type: 'system.release'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name?: string
+  state?:
+    | 'active'
+    | 'archiving'
+    | 'unarchiving'
+    | 'archived'
+    | 'published'
+    | 'publishing'
+    | 'scheduled'
+    | 'scheduling'
+  error?: {
+    message?: string
+  }
+  publishAt?: string
+  publishedAt?: string
+  metadata?: SanityReleaseMetadata
+  finalDocumentStates?: Array<{
+    id?: string
+    _key: string
+  }>
+  userId?: string
+}
+
 export type SanityImageAssetReference = {
   _ref: string
   _type: 'reference'
@@ -433,6 +471,8 @@ export type Geopoint = {
 }
 
 export type AllSanitySchemaTypes =
+  | SanityReleaseMetadata
+  | SystemRelease
   | SanityImageAssetReference
   | AuthorReference
   | Post
@@ -493,7 +533,7 @@ export type OPTIMISTIC_POST_CONTENT_QUERY_RESULT = Array<{
 // Variable: postSlugs
 // Query: *[_type == "post" && defined(slug.current)]{"slug": slug.current}
 export type PostSlugsResult = Array<{
-  slug: string | null
+  slug: string
 }>
 
 // Source: sanity/lib/queries.ts
@@ -582,7 +622,7 @@ export type HeroQueryResult = {
   _id: string
   status: 'draft' | 'published'
   title: string | 'Untitled'
-  slug: string | null
+  slug: string
   excerpt: string | null
   coverImage: {
     asset?: SanityImageAssetReference
@@ -617,7 +657,7 @@ export type MoreStoriesQueryResult = Array<{
   _id: string
   status: 'draft' | 'published'
   title: string | 'Untitled'
-  slug: string | null
+  slug: string
   excerpt: string | null
   coverImage: {
     asset?: SanityImageAssetReference
@@ -699,8 +739,7 @@ export type PostQueryResult = {
 } | null
 
 // Query TypeMap
-import '@sanity/client'
-declare module '@sanity/client' {
+declare global {
   interface SanityQueries {
     '*[_id == $id && _type == "post"][0].content': OPTIMISTIC_POST_CONTENT_QUERY_RESULT
     '*[_type == "post" && defined(slug.current)]{"slug": slug.current}': PostSlugsResult
@@ -709,4 +748,8 @@ declare module '@sanity/client' {
     '\n  *[_type == "post" && _id != $skip && defined(slug.current)] | order(date desc, _updatedAt desc) [0...$limit] {\n    \n  _id,\n  "status": select(_originalId in path("drafts.**") => "draft", "published"),\n  "title": coalesce(title, "Untitled"),\n  "slug": slug.current,\n  excerpt,\n  coverImage,\n  "date": coalesce(date, _updatedAt),\n  "author": author->{_id, _originalId, "projectId": sanity::projectId(), "dataset": sanity::dataset(), "name": coalesce(name, "Anonymous"), picture},\n\n  }\n': MoreStoriesQueryResult
     '\n  *[_type == "post" && slug.current == $slug] [0] {\n    content,\n    \n  _id,\n  "status": select(_originalId in path("drafts.**") => "draft", "published"),\n  "title": coalesce(title, "Untitled"),\n  "slug": slug.current,\n  excerpt,\n  coverImage,\n  "date": coalesce(date, _updatedAt),\n  "author": author->{_id, _originalId, "projectId": sanity::projectId(), "dataset": sanity::dataset(), "name": coalesce(name, "Anonymous"), picture},\n\n  }\n': PostQueryResult
   }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module '@sanity/client' {
+  interface SanityQueries extends globalThis.SanityQueries {}
 }
