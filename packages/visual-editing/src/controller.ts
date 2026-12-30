@@ -555,7 +555,12 @@ export function createOverlayController({
         const element = measureElements.get(target)
         if (!element) return
         updateRect(element)
-        reobserveIfIntersecting(element)
+        // Inline elements can share a measure element, so look at all intersecting ones
+        for (const intersecting of intersectingElements) {
+          if (elementsMap.get(intersecting)?.elements.measureElement === target) {
+            reobserve(intersecting)
+          }
+        }
       }
     }
   }
@@ -614,10 +619,6 @@ export function createOverlayController({
   function reobserve(element: ElementNode) {
     io?.unobserve(element)
     io?.observe(element)
-  }
-
-  function reobserveIfIntersecting(element: ElementNode) {
-    if (intersectingElements.has(element)) reobserve(element)
   }
 
   function recheckIntersectingElements() {
