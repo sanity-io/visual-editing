@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.3
+
+### Patch Changes
+
+- [#3932](https://github.com/sanity-io/visual-editing/pull/3932) [`95d7024`](https://github.com/sanity-io/visual-editing/commit/95d7024904d78ad2206abfc5dbf2c4b264ffc32a) Thanks [@stipsan](https://github.com/stipsan)! - Update `fast-deep-equal` to 3.1.5.
+
+- [#3932](https://github.com/sanity-io/visual-editing/pull/3932) [`95d7024`](https://github.com/sanity-io/visual-editing/commit/95d7024904d78ad2206abfc5dbf2c4b264ffc32a) Thanks [@stipsan](https://github.com/stipsan)! - Drop the direct `@sanity/visual-editing-types` dependency. The published declarations no longer import it, and get its types through `@sanity/core-loader`.
+
+- [#3929](https://github.com/sanity-io/visual-editing/pull/3929) [`154f1ce`](https://github.com/sanity-io/visual-editing/commit/154f1ce68bfc9647a2a8410c3583f1c2984ca446) Thanks [@gmann14](https://github.com/gmann14)! - Respect the `stega` option of `loadQuery` when fetching published content
+
 ## 2.3.2
 
 ### Patch Changes

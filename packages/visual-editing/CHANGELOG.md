@@ -1,5 +1,17 @@
 # Changelog
 
+## 6.3.1
+
+### Patch Changes
+
+- [#3940](https://github.com/sanity-io/visual-editing/pull/3940) [`0aa78ff`](https://github.com/sanity-io/visual-editing/commit/0aa78ff13cfb7daeade08fbbdc3f230997e3991c) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - Update dependencies.
+
+- [#3932](https://github.com/sanity-io/visual-editing/pull/3932) [`95d7024`](https://github.com/sanity-io/visual-editing/commit/95d7024904d78ad2206abfc5dbf2c4b264ffc32a) Thanks [@stipsan](https://github.com/stipsan)! - Build the Svelte exports with `@sveltejs/package` 4. Runtime files now live in `dist/src` (`dist-svelte/src` for `@sanity/visual-editing/svelte`) and declarations in `dist/types`, and the package entry points point there. The `Handle` type returned by `handlePreview`, `handleLoadQuery` and `createRequestHandler` now resolves with both SvelteKit 2 and 3.
+
+- [#3936](https://github.com/sanity-io/visual-editing/pull/3936) [`5c5a6e8`](https://github.com/sanity-io/visual-editing/commit/5c5a6e88b33444039af6ebb0e2879e640e7a5753) Thanks [@stipsan](https://github.com/stipsan)! - Fix overlays for extremely large elements never activating, and avoid re-activating elements that are already active so hover state stays balanced.
+
+- [`20b7ecd`](https://github.com/sanity-io/visual-editing/commit/20b7ecd7a091f80e2d7bec5ad5f928d2faeb5795) - Fix overlays never activating for elements taller than ~3.3x the viewport: an element now also counts as visible when the part on screen fills 30% of the viewport height, not only when 30% of the element itself is visible.
+
 ## 6.3.0
 
 ### Minor Changes
