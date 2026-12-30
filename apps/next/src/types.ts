@@ -15,6 +15,44 @@
 export declare const internalGroqTypeReferenceTo: unique symbol
 
 // Source: schema.json
+export type SanityReleaseMetadata = {
+  _type: 'sanity.releaseMetadata'
+  title?: string
+  description?: string
+  releaseType?: 'asap' | 'scheduled' | 'undecided'
+  intendedPublishAt?: string
+  cardinality?: 'many' | 'one'
+}
+
+export type SystemRelease = {
+  _id: string
+  _type: 'system.release'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name?: string
+  state?:
+    | 'active'
+    | 'archiving'
+    | 'unarchiving'
+    | 'archived'
+    | 'published'
+    | 'publishing'
+    | 'scheduled'
+    | 'scheduling'
+  error?: {
+    message?: string
+  }
+  publishAt?: string
+  publishedAt?: string
+  metadata?: SanityReleaseMetadata
+  finalDocumentStates?: Array<{
+    id?: string
+    _key: string
+  }>
+  userId?: string
+}
+
 export type SanityImageAssetReference = {
   _ref: string
   _type: 'reference'
@@ -319,6 +357,8 @@ export type Geopoint = {
 }
 
 export type AllSanitySchemaTypes =
+  | SanityReleaseMetadata
+  | SystemRelease
   | SanityImageAssetReference
   | Shoe
   | SanityImageCrop
@@ -351,7 +391,11 @@ export type AllSanitySchemaTypes =
 // Query: *[_type == "shoe" && defined(slug.current)]{  title,  slug,  "price": string(price),  "media": media[0]{ alt, asset, crop, hotspot },  "brand": brandReference->{name, slug, logo{ alt, asset, crop, hotspot }},} | order(_updatedAt desc)
 export type ShoesListResult = Array<{
   title: string | null
-  slug: Slug | null
+  slug: {
+    _type: 'slug'
+    current: string
+    source?: string
+  }
   price: string | null
   media: {
     alt: string | null
@@ -397,11 +441,13 @@ export type ShoeResult = {
 } | null
 
 // Query TypeMap
-// oxlint-disable-next-line import/no-unassigned-import -- activates the SanityQueries module augmentation
-import '@sanity/client'
-declare module '@sanity/client' {
+declare global {
   interface SanityQueries {
     '*[_type == "shoe" && defined(slug.current)]{\n  title,\n  slug,\n  "price": string(price),\n  "media": media[0]{ alt, asset, crop, hotspot },\n  "brand": brandReference->{name, slug, logo{ alt, asset, crop, hotspot }},\n} | order(_updatedAt desc) ': ShoesListResult
     '*[_type == "shoe" && slug.current == $slug]{\n  title,\n  slug,\n  "price": string(price),\n  "media": media[]{ alt, asset, crop, hotspot },\n  "brand": brandReference->{name, slug, logo{ alt, asset, crop, hotspot }},\n  description,\n}[0]': ShoeResult
   }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module '@sanity/client' {
+  interface SanityQueries extends globalThis.SanityQueries {}
 }

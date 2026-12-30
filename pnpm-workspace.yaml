@@ -19,11 +19,11 @@ catalog:
   '@sanity/color-input': ^7.0.3
   '@sanity/icons': ^5.4.1
   '@sanity/mutate': ^0.18.4
-  '@sanity/pkg-utils': ^14.3.7
+  '@sanity/pkg-utils': ^14.3.8
   '@sanity/telemetry': ^1.1.0
   '@sanity/tsconfig': 2.2.1
   '@sanity/types': ^7.1.0
-  '@sanity/ui': ^4.4.17
+  '@sanity/ui': ^4.4.18
   '@sanity/util': ^7.1.0
   '@sanity/vision': ^7.1.0
   '@sveltejs/kit': ^3.7.0
@@ -46,7 +46,7 @@ catalog:
   sanity: ^7.1.0
   sanity-plugin-asset-source-unsplash: ^8.0.3
   styled-components: ^6.7.0
-  svelte: ^5.63.1
+  svelte: ^5.64.0
   tsdown: ^0.23.13
   turbo: ^2.11.18
   typescript: 7.1.2
@@ -115,6 +115,11 @@ minimumReleaseAgeExclude:
   - vite
   - vitest
   - yuku-*
+  - '@microsoft/api-extractor-model@7.33.21'
+  - '@microsoft/api-extractor@7.61.3'
+  - '@rushstack/node-core-library@5.26.1'
+  - '@rushstack/terminal@0.24.13'
+  - '@rushstack/ts-command-line@5.3.23'
 
 overrides:
   '@sanity/client': 'catalog:'
