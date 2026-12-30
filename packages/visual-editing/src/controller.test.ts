@@ -13,7 +13,9 @@ const sanityAttr = createDataAttribute({
 }).toString()
 
 const observed = new Set<Element>()
+const observeSpy = vi.fn()
 let ioCallback: IntersectionObserverCallback | undefined
+let roCallback: ResizeObserverCallback | undefined
 
 function activateObserved() {
   ioCallback?.(
@@ -22,6 +24,7 @@ function activateObserved() {
         ({
           target,
           isIntersecting: true,
+          intersectionRatio: 1,
         }) as IntersectionObserverEntry,
     ),
     {} as IntersectionObserver,
@@ -39,13 +42,16 @@ describe('createOverlayController click interception', () => {
 
   beforeEach(() => {
     observed.clear()
+    observeSpy.mockClear()
     ioCallback = undefined
+    roCallback = undefined
     messages = []
     setInterceptClicks(true)
     vi.stubGlobal(
       'IntersectionObserver',
       class {
         observe = (el: Element) => {
+          observeSpy(el)
           observed.add(el)
         }
         unobserve = (el: Element) => {
@@ -56,6 +62,17 @@ describe('createOverlayController click interception', () => {
         }
         constructor(callback: IntersectionObserverCallback) {
           ioCallback = callback
+        }
+      },
+    )
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = () => {}
+        unobserve = () => {}
+        disconnect = () => {}
+        constructor(callback: ResizeObserverCallback) {
+          roCallback = callback
         }
       },
     )
@@ -288,5 +305,139 @@ describe('createOverlayController click interception', () => {
     link.dispatchEvent(tallClick)
     expect(tallClick.defaultPrevented).toBe(true)
     expect(messagesOfType(messages, 'element/click')).toHaveLength(1)
+  })
+
+  test('activates an element whose visible share never reaches 1% of its own area', () => {
+    const link = mountLink()
+    mountController(true)
+
+    // A cross-origin iframe reports no `rootBounds`, so the iframe viewport is used.
+    // The element is ~1300x the viewport height, so its ratio stays below 0.01.
+    sendIntersection(link, {
+      intersectionRatio: 0.0008,
+      intersectionRect: {height: 20} as DOMRectReadOnly,
+      rootBounds: null,
+    })
+    hover(link)
+    const sliverClick = new MouseEvent('click', {bubbles: true, cancelable: true, button: 0})
+    link.dispatchEvent(sliverClick)
+    expect(sliverClick.defaultPrevented).toBe(false)
+
+    // Scrolling re-observes the element, which reports its current intersection
+    observeSpy.mockClear()
+    window.dispatchEvent(new Event('scroll'))
+    expect(observeSpy).toHaveBeenCalledWith(link)
+
+    sendIntersection(link, {
+      intersectionRatio: 0.0009,
+      intersectionRect: {height: window.innerHeight} as DOMRectReadOnly,
+      rootBounds: null,
+    })
+    hover(link)
+    const tallClick = new MouseEvent('click', {bubbles: true, cancelable: true, button: 0})
+    link.dispatchEvent(tallClick)
+    expect(tallClick.defaultPrevented).toBe(true)
+    expect(messagesOfType(messages, 'element/click')).toHaveLength(1)
+  })
+
+  test('deactivates a large element once scrolling leaves only a sliver of it', () => {
+    const link = mountLink()
+    mountController(true)
+
+    sendIntersection(link, {
+      intersectionRatio: 0.0009,
+      intersectionRect: {height: window.innerHeight} as DOMRectReadOnly,
+      rootBounds: null,
+    })
+    expect(messagesOfType(messages, 'element/activate')).toHaveLength(1)
+
+    observeSpy.mockClear()
+    window.dispatchEvent(new Event('scroll'))
+    expect(observeSpy).toHaveBeenCalledWith(link)
+
+    sendIntersection(link, {
+      intersectionRatio: 0.0001,
+      intersectionRect: {height: 20} as DOMRectReadOnly,
+      rootBounds: null,
+    })
+    expect(messagesOfType(messages, 'element/deactivate')).toHaveLength(1)
+
+    hover(link)
+    const event = new MouseEvent('click', {bubbles: true, cancelable: true, button: 0})
+    link.dispatchEvent(event)
+    expect(event.defaultPrevented).toBe(false)
+    expect(messagesOfType(messages, 'element/click')).toHaveLength(0)
+  })
+
+  test('re-checks a partially visible element when its layout changes', () => {
+    const link = mountLink()
+    mountController(true)
+
+    sendIntersection(link, {
+      intersectionRatio: 0.0001,
+      intersectionRect: {height: 20} as DOMRectReadOnly,
+      rootBounds: null,
+    })
+
+    observeSpy.mockClear()
+    roCallback?.([{target: link} as unknown as ResizeObserverEntry], {} as ResizeObserver)
+    expect(observeSpy).toHaveBeenCalledWith(link)
+  })
+
+  test('re-checks every partially visible element sharing a resized measure element', () => {
+    const wrapper = document.createElement('div')
+    const first = document.createElement('a')
+    const second = document.createElement('a')
+    for (const link of [first, second]) {
+      link.dataset['sanity'] = sanityAttr
+      link.style.display = 'inline'
+      wrapper.appendChild(link)
+    }
+    document.body.appendChild(wrapper)
+    mounted.push(wrapper)
+    mountController(true)
+
+    const sliver = {
+      intersectionRatio: 0.0001,
+      intersectionRect: {height: 20} as DOMRectReadOnly,
+      rootBounds: null,
+    }
+    sendIntersection(first, sliver)
+    sendIntersection(second, sliver)
+
+    observeSpy.mockClear()
+    messages.length = 0
+    roCallback?.([{target: wrapper} as unknown as ResizeObserverEntry], {} as ResizeObserver)
+
+    expect(observeSpy).toHaveBeenCalledWith(first)
+    expect(observeSpy).toHaveBeenCalledWith(second)
+    expect(messagesOfType(messages, 'element/updateRect')).toHaveLength(2)
+  })
+
+  test('repeated intersection callbacks keep the hover state balanced', () => {
+    const link = mountLink()
+    mountController(true)
+    hover(link)
+
+    sendIntersection(link, {
+      intersectionRatio: 0.5,
+      intersectionRect: {height: window.innerHeight} as DOMRectReadOnly,
+      rootBounds: null,
+    })
+    hover(link)
+
+    expect(messagesOfType(messages, 'element/activate')).toHaveLength(1)
+    expect(messagesOfType(messages, 'element/mouseenter')).toHaveLength(1)
+
+    link.dispatchEvent(new MouseEvent('mouseleave', {bubbles: false, relatedTarget: document.body}))
+
+    const onBubble = vi.fn()
+    link.addEventListener('click', onBubble)
+    const event = new MouseEvent('click', {bubbles: true, cancelable: true, button: 0})
+    link.dispatchEvent(event)
+
+    expect(event.defaultPrevented).toBe(false)
+    expect(onBubble).toHaveBeenCalledTimes(1)
+    expect(messagesOfType(messages, 'element/click')).toHaveLength(0)
   })
 })
