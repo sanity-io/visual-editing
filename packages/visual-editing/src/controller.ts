@@ -42,6 +42,12 @@ export function createOverlayController({
   const elementsMap = new WeakMap<ElementNode, OverlayElement>()
   // Set for iterating over elements
   const elementSet = new Set<ElementNode>()
+  // Elements that currently have their event handlers attached
+  const activeElements = new WeakSet<ElementNode>()
+  // Elements intersecting the viewport without being visible enough yet. The
+  // IntersectionObserver only reports threshold crossings, which an extremely
+  // large element may never make, so these are re-observed on scroll and resize.
+  const pendingElements = new Set<ElementNode>()
   // Weakmap keyed by measureElement to find associated element
   const measureElements = new WeakMap<ElementNode, ElementNode>()
   // Weakmap for storing user set cursor styles per element
@@ -108,6 +114,8 @@ export function createOverlayController({
    */
   function activateElement({id, elements, handlers}: OverlayElement) {
     const {element, measureElement} = elements
+    if (activeElements.has(element)) return
+    activeElements.add(element)
     addEventHandlers(element, handlers)
     ro.observe(measureElement)
     handler({
@@ -122,6 +130,7 @@ export function createOverlayController({
    */
   function deactivateElement({id, elements, handlers}: OverlayElement) {
     const {element, measureElement} = elements
+    activeElements.delete(element)
     removeEventHandlers(element, handlers)
     ro.unobserve(measureElement)
     // Scrolling from a hovered element will not trigger mouseleave event, so filter the stack
@@ -472,6 +481,8 @@ export function createOverlayController({
     if (overlayElement) {
       const {id, handlers} = overlayElement
       removeEventHandlers(element, handlers)
+      activeElements.delete(element)
+      pendingElements.delete(element)
       ro.unobserve(element)
       elementsMap.delete(element)
       elementSet.delete(element)
@@ -555,9 +566,19 @@ export function createOverlayController({
       const match = isElementNode(target) && elementsMap.get(target)
       if (!match) continue
       if (isVisibleEnough(entry)) {
+        pendingElements.delete(target)
         activateElement(match)
       } else {
-        deactivateElement(match)
+        const wasPending = pendingElements.has(target)
+        if (entry.isIntersecting) {
+          pendingElements.add(target)
+        } else {
+          pendingElements.delete(target)
+        }
+        // Re-observed pending elements report on every scroll; they are already inactive
+        if (!(wasPending && entry.isIntersecting)) {
+          deactivateElement(match)
+        }
       }
     }
   }
@@ -590,7 +611,15 @@ export function createOverlayController({
     })
   }
 
+  function recheckPendingElements() {
+    for (const element of pendingElements) {
+      io?.unobserve(element)
+      io?.observe(element)
+    }
+  }
+
   function handleWindowResize() {
+    recheckPendingElements()
     for (const element of elementSet) {
       updateRect(element)
     }
@@ -606,6 +635,7 @@ export function createOverlayController({
   }
 
   function handleWindowScroll(event: Event) {
+    recheckPendingElements()
     const {target} = event
 
     if (target === window.document || !isElementNode(target)) {
@@ -622,12 +652,12 @@ export function createOverlayController({
   // An element counts as visible when 30% of it is on screen, or when the
   // visible part fills 30% of the viewport height. The second condition
   // covers elements taller than ~3.3x the viewport, whose visible share can
-  // never reach 30% of the element itself.
+  // never reach 30% of the element itself. `rootBounds` is null for
+  // cross-origin iframes, where the iframe's own viewport is used instead.
   function isVisibleEnough(entry: IntersectionObserverEntry) {
     if (!entry.isIntersecting) return false
     if (entry.intersectionRatio >= 0.3) return true
-    const rootHeight = entry.rootBounds?.height
-    if (!rootHeight) return !(entry.intersectionRatio >= 0)
+    const rootHeight = entry.rootBounds?.height || window.innerHeight
     return entry.intersectionRect.height >= rootHeight * 0.3
   }
 
@@ -648,6 +678,7 @@ export function createOverlayController({
   function deactivate() {
     if (!activated) return
     io?.disconnect()
+    pendingElements.clear()
     elementSet.forEach((element) => {
       const overlayElement = elementsMap.get(element)
       if (overlayElement) {
