@@ -44,10 +44,28 @@ jobs:
           # would add a second changeset on top of the one pnpm generates.
           commit-message: 'chore(deps): update dependencies (pnpm update)'
           pr-title: 'chore(deps): update dependencies (pnpm update)'
-          # Typegen and type-aware linting need the built packages. Lint errors that can't be
-          # auto-fixed don't stop the pull request, CI reports them there.
+          # - Typegen and type-aware linting need the built packages.
+          # - pnpm's changeset leaves out devDependencies, but some of them are bundled into the
+          #   published packages. The build records those in `inlinedDependencies`, so a change there
+          #   needs a changeset too. Turbo cache hits don't update that field: don't add TURBO_TOKEN.
+          # - Lint errors that can't be auto-fixed don't stop the pull request, CI reports them there.
           post-update: |
             pnpm build
+
+            bundled=$(
+              for manifest in packages/*/package.json; do
+                before=$(git show "HEAD:$manifest" | jq -cS .inlinedDependencies)
+                after=$(jq -cS .inlinedDependencies "$manifest")
+                if [ "$before" != "$after" ]; then
+                  jq -r '"\"\(.name)\": patch"' "$manifest"
+                fi
+              done
+            )
+            if [ -n "$bundled" ]; then
+              printf -- '---\n%s\n---\n\nUpdate bundled dependencies.\n' "$bundled" \
+                > ".changeset/pnpm-update-bundled-$GITHUB_RUN_ID.md"
+            fi
+
             pnpm typegen
             pnpm lint:fix || echo "::warning::oxlint reported issues it could not fix"
             pnpm format
